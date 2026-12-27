@@ -58,6 +58,7 @@ nav a.on{background:var(--teal);color:var(--bg)}
 .pp0{display:grid;place-items:center;width:44px;height:44px;margin:0 auto;padding:0;border:0;border-radius:50%;background:none;color:var(--soft);cursor:pointer}
 .pp0[hidden]{display:none}.pp0:hover{color:var(--teal);background:var(--tint)}.pp0 svg{width:16px;height:16px;fill:currentColor}
 .step img{display:block;width:112px;height:112px;border-radius:50%;border:4px solid var(--bg);outline:2px solid var(--teal);margin-bottom:22px}
+.step img.logo{width:112px;height:112px;border:0;outline:1px solid var(--line);background:#fff;padding:5px;margin-bottom:18px}
 h1{font-size:clamp(44px,6.2vw,80px);line-height:1;font-weight:500;margin:0 0 .28em}
 .fel{font-size:clamp(19px,2vw,23px);line-height:1.3;font-weight:600;color:var(--teal);margin-bottom:10px;text-wrap:balance}
 .role{font-size:clamp(18px,1.9vw,21px);line-height:1.45;max-width:30em;margin-bottom:22px}
@@ -71,7 +72,7 @@ h1{font-size:clamp(44px,6.2vw,80px);line-height:1;font-weight:500;margin:0 0 .28
 .step h2{border:0;padding:0;margin:0 0 6px;font-size:clamp(26px,3vw,36px)}
 .step .meta{font-size:18px;margin-bottom:14px}
 .step .d{font-size:18px;max-width:34em;margin:0}
-@media(max-width:800px){.stage{display:block}.view{height:auto;top:102px;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:-18px}#dots{height:36vh}.pp0{position:absolute;right:8px;bottom:4px}.step,.step:first-child{min-height:56vh;padding-block:34px}.step img{width:88px;height:88px}}
+@media(max-width:800px){.stage{display:block}.view{height:auto;top:102px;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:-18px}#dots{height:36vh}.pp0{position:absolute;right:8px;bottom:4px}.step,.step:first-child{min-height:56vh;padding-block:34px}.step img,.step img.logo{width:88px;height:88px}}
 </style>
 <div class="w stage">
 <div class="view"><canvas id="dots" role="img" aria-label="A medical device drawn in 3D dots. Drag to turn it, move over it to scatter it, click for another"></canvas><button class="pp0" id="dev" type="button"></button></div>
@@ -84,8 +85,8 @@ h1{font-size:clamp(44px,6.2vw,80px);line-height:1;font-weight:500;margin:0 0 .28
 <p class="hint">Drag the device to turn it. Click it for another one.</p></div></div>
 <div class="step story" id="about" data-m="Prosthetic hand"><p>Medical tools should be as flexible and adaptable as the human body itself. I design devices, products and robots that work close to people, with more precision and more safety.</p><p>My path runs from mechanical engineering, through mechatronics, to design. My projects now include teleoperated oral scaling, a device for slicing biological specimens, and soft sensors that attach directly to soft robots.</p></div>
 <div class="step" id="journey" data-m="Medal"><p class="when">2019</p><h2>B.Tech. in Mechanical Engineering</h2><p class="meta">Acharya Narendra Deva University of Agriculture and Technology, Ayodhya. CGPA 8.13/10</p><p class="d">University Gold Medal. For my thesis I built a model firefighting humanoid robot, with its electronics made from scratch.</p></div>
-<div class="step" data-m="Sensor"><p class="when">2022 to 2024</p><h2>M.Tech. in Mechatronics</h2><p class="meta">CSIR-Central Mechanical Engineering Research Institute, Durgapur (AcSIR). CGPA 8.9/10</p><p class="d">I developed and characterised a highly stretchable soft strain sensor (HS<sup>4</sup>) for wearable devices such as soft prosthetic hands. This electronic skin led to two journal papers and a patent application.</p><p class="d" style="margin-top:14px">I also completed a one-month SERB Accelerate Vigyan Vritika internship here, on the Internet of Things and artificial intelligence.</p></div>
-<div class="step" data-m="Ultrasound"><p class="when">2024 to 2028</p><h2>PhD, Department of Design</h2><p class="meta">Indian Institute of Technology Kanpur. Completion expected in 2028</p><p class="d">In the IDEA Lab with <a href="https://home.iitk.ac.in/~jrkumar/">Prof. J. Ramkumar</a>, I work with a design focus on medical devices, medical product design and medical robotics. The ANRF-CII Prime Minister’s Fellowship supports this research.</p></div>
+<div class="step" data-m="Sensor"><img class="logo" src="acsir.png" width="112" height="112" alt="AcSIR logo"><p class="when">2022 to 2024</p><h2>M.Tech. in Mechatronics</h2><p class="meta">CSIR-Central Mechanical Engineering Research Institute, Durgapur (AcSIR). CGPA 8.9/10</p><p class="d">I developed and characterised a highly stretchable soft strain sensor (HS<sup>4</sup>) for wearable devices such as soft prosthetic hands. This electronic skin led to two journal papers and a patent application.</p><p class="d" style="margin-top:14px">I also completed a one-month SERB Accelerate Vigyan Vritika internship here, on the Internet of Things and artificial intelligence.</p></div>
+<div class="step" data-m="Ultrasound"><img class="logo" src="iit-kanpur.png" width="112" height="112" alt="Seal of the Indian Institute of Technology Kanpur"><p class="when">2024 to 2028</p><h2>PhD, Department of Design</h2><p class="meta">Indian Institute of Technology Kanpur. Completion expected in 2028</p><p class="d">In the IDEA Lab with <a href="https://home.iitk.ac.in/~jrkumar/">Prof. J. Ramkumar</a>, I work with a design focus on medical devices, medical product design and medical robotics. The ANRF-CII Prime Minister’s Fellowship supports this research.</p></div>
 </div></div>
 
 <style>
@@ -140,17 +141,18 @@ h1{font-size:clamp(44px,6.2vw,80px);line-height:1;font-weight:500;margin:0 0 .28
 
 <style>
 .pp{list-style:none;margin:0;padding:0}
-.pp li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 24px;padding-block:20px;border-bottom:1px solid var(--line)}
+.pp canvas{display:block;width:100%;aspect-ratio:320/176;border-radius:12px;background:var(--tint);color:var(--teal);outline:0 solid var(--rose);touch-action:pan-y}
+.pp li{display:grid;align-items:start;grid-template-columns:270px 64px minmax(0,1fr);gap:4px 24px;padding-block:20px;border-bottom:1px solid var(--line)}
 .pp li:first-child{padding-top:0}
 .pp time{font:500 22px/1.3 Literata,Georgia,serif;color:var(--rose)}
 .pp p{margin:6px 0 0}.pp .meta{margin-bottom:12px}
-@media(max-width:520px){.pp li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.pp li{grid-template-columns:minmax(0,1fr)}.pp canvas{max-width:420px;margin-bottom:8px}}
 </style>
 <section id="papers"><div class="w"><h2>Publications</h2><ol class="pp">
-<li><time>2025</time><div><h3><a href="https://doi.org/10.1016/j.sna.2025.117006">Engineering self-assembled bilayer hyper-elastic electronic skin with a disrupted toughness-hysteresis trade-off: fabrication, characterization, and applications</a></h3><p>Sagnik Choudhury, <strong>Deepak Pandey</strong>, Rajan Singh, Sougata Karmakar, Aman Arora, Soumen Sen, Nripen Chanda, Soumen Mandal</p><p class="meta">Sensors and Actuators A: Physical 395, 117006</p><button class="cp" type="button" data-c="Choudhury, S., Pandey, D., Singh, R., Karmakar, S., Arora, A., Sen, S., Chanda, N., &amp; Mandal, S. (2025). Engineering self-assembled bilayer hyper-elastic electronic skin with a disrupted toughness-hysteresis trade-off: Fabrication, characterization, and applications. Sensors and Actuators A: Physical, 395, 117006. https://doi.org/10.1016/j.sna.2025.117006">Copy citation</button></div></li>
-<li><time>2024</time><div><h3><a href="https://doi.org/10.1016/j.sna.2024.115341">Monolithic MWCNT-hyperelastic elastomer based electronic skin with ultra-high stretchability for human health monitoring</a></h3><p><strong>Deepak Pandey</strong>, Rajan Singh, Pratap Karmakar, Suranjan Das, Himadri Roy, Soumen Sen, Soumen Mandal, Nripen Chanda</p><p class="meta">Sensors and Actuators A: Physical 372, 115341</p><button class="cp" type="button" data-c="Pandey, D., Singh, R., Karmakar, P., Das, S., Roy, H., Sen, S., Mandal, S., &amp; Chanda, N. (2024). Monolithic MWCNT-hyperelastic elastomer based electronic skin with ultra-high stretchability for human health monitoring. Sensors and Actuators A: Physical, 372, 115341. https://doi.org/10.1016/j.sna.2024.115341">Copy citation</button></div></li>
-<li><time>2019</time><div><h3><a href="https://doi.org/10.30799/jnst.266.19050418">Review on biogenic synthesis of nanoparticles and their therapeutic applications: list of novel eco-friendly approaches</a></h3><p>Harbans Kaur Kehri, Ifra Zoomi, Uma Singh, <strong>Deepak Pandey</strong>, Dheeraj Pandey</p><p class="meta">Journal of Nanoscience and Technology, 810–816</p><button class="cp" type="button" data-c="Kehri, H. K., Zoomi, I., Singh, U., Pandey, D., &amp; Pandey, D. (2019). Review on biogenic synthesis of nanoparticles and their therapeutic applications: List of novel eco-friendly approaches. Journal of Nanoscience and Technology, 810–816. https://doi.org/10.30799/jnst.266.19050418">Copy citation</button></div></li>
-</ol></div></section>
+<li><canvas data-a="0" aria-hidden="true"></canvas><time>2025</time><div><h3><a href="https://doi.org/10.1016/j.sna.2025.117006">Engineering self-assembled bilayer hyper-elastic electronic skin with a disrupted toughness-hysteresis trade-off: fabrication, characterization, and applications</a></h3><p>Sagnik Choudhury, <strong>Deepak Pandey</strong>, Rajan Singh, Sougata Karmakar, Aman Arora, Soumen Sen, Nripen Chanda, Soumen Mandal</p><p class="meta">Sensors and Actuators A: Physical 395, 117006</p><button class="cp" type="button" data-c="Choudhury, S., Pandey, D., Singh, R., Karmakar, S., Arora, A., Sen, S., Chanda, N., &amp; Mandal, S. (2025). Engineering self-assembled bilayer hyper-elastic electronic skin with a disrupted toughness-hysteresis trade-off: Fabrication, characterization, and applications. Sensors and Actuators A: Physical, 395, 117006. https://doi.org/10.1016/j.sna.2025.117006">Copy citation</button></div></li>
+<li><canvas data-a="1" aria-hidden="true"></canvas><time>2024</time><div><h3><a href="https://doi.org/10.1016/j.sna.2024.115341">Monolithic MWCNT-hyperelastic elastomer based electronic skin with ultra-high stretchability for human health monitoring</a></h3><p><strong>Deepak Pandey</strong>, Rajan Singh, Pratap Karmakar, Suranjan Das, Himadri Roy, Soumen Sen, Soumen Mandal, Nripen Chanda</p><p class="meta">Sensors and Actuators A: Physical 372, 115341</p><button class="cp" type="button" data-c="Pandey, D., Singh, R., Karmakar, P., Das, S., Roy, H., Sen, S., Mandal, S., &amp; Chanda, N. (2024). Monolithic MWCNT-hyperelastic elastomer based electronic skin with ultra-high stretchability for human health monitoring. Sensors and Actuators A: Physical, 372, 115341. https://doi.org/10.1016/j.sna.2024.115341">Copy citation</button></div></li>
+<li><canvas data-a="2" aria-hidden="true"></canvas><time>2019</time><div><h3><a href="https://doi.org/10.30799/jnst.266.19050418">Review on biogenic synthesis of nanoparticles and their therapeutic applications: list of novel eco-friendly approaches</a></h3><p>Harbans Kaur Kehri, Ifra Zoomi, Uma Singh, <strong>Deepak Pandey</strong>, Dheeraj Pandey</p><p class="meta">Journal of Nanoscience and Technology, 810–816</p><button class="cp" type="button" data-c="Kehri, H. K., Zoomi, I., Singh, U., Pandey, D., &amp; Pandey, D. (2019). Review on biogenic synthesis of nanoparticles and their therapeutic applications: List of novel eco-friendly approaches. Journal of Nanoscience and Technology, 810–816. https://doi.org/10.30799/jnst.266.19050418">Copy citation</button></div></li>
+</ol><p class="meta" style="margin-top:18px">The pictures are simple drawings of each paper’s topic, not figures from the articles.</p></div></section>
 
 <style>
 .aw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -227,9 +229,13 @@ const tones=cv=>{const g=getComputedStyle(cv);return[g.color,g.outlineColor]};
 const fit=cv=>{const d=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight,c=cv.getContext('2d');cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);return[c,W,H]};
 
 // Project drawings: turn each line drawing into dots that vanish under the pointer
+const art=[
+'<path class="f" d="M62 128l54-36h150l-54 36z"/><path d="M62 128v10h150l54-36v-10"/><path class="r" d="M62 84l54-36h150l-54 36zM62 84v10h150l54-36V48"/><path d="M50 112H22m8-8-8 8 8 8M278 74h24m-8-8 8 8-8 8"/>',
+'<path class="f" d="M14 30h178q74 2 104 34-30 32-104 34H14"/><path class="r" d="M84 24h84v80H84z"/><circle class="q" cx="104" cy="44" r="5"/><circle class="q" cx="130" cy="52" r="8"/><circle class="q" cx="152" cy="40" r="5"/><circle class="q" cx="104" cy="76" r="8"/><circle class="q" cx="130" cy="86" r="5"/><circle class="q" cx="152" cy="72" r="7"/><path class="r" d="M20 142h92l10-18 14 34 12-24 8 8h144"/>',
+'<path class="f" d="M44 142q-14-98 108-108 8 106-108 108z"/><path d="M32 158q50-72 96-104"/><path d="M170 92h26m-8-8 8 8-8 8"/><circle class="q" cx="232" cy="66" r="15"/><circle class="q" cx="272" cy="86" r="10"/><circle class="q" cx="236" cy="112" r="10"/><circle class="q" cx="270" cy="126" r="15"/><circle class="q" cx="288" cy="54" r="7"/><circle class="q" cx="214" cy="140" r="7"/>'];
 const dotCard=cv=>{
   const o=new OffscreenCanvas(640,352),x=o.getContext('2d',{willReadFrequently:true}),t=document.createElement('template');
-  t.innerHTML='<svg>'+projects[cv.dataset.i].a+'</svg>';
+  t.innerHTML='<svg>'+(cv.dataset.a?art[cv.dataset.a]:projects[cv.dataset.i].a)+'</svg>';
   x.scale(2,2);x.lineWidth=5.5;x.lineCap=x.lineJoin='round';
   for(const e of t.content.firstChild.children){
     const a=n=>+e.getAttribute(n),p=e.tagName==='path'?new Path2D(e.getAttribute('d')):new Path2D(),k=e.getAttribute('class');
@@ -261,7 +267,7 @@ const show=k=>{
   $('#cards').innerHTML=projects.filter(p=>k==='All'||p.k===k).map(p=>`<article><canvas data-i="${projects.indexOf(p)}" aria-hidden="true"></canvas><div><h3><button type="button" data-p="${projects.indexOf(p)}">${p.t}</button></h3><p>${p.d}</p><p class="by">${p.by.replace('Deepak Pandey','<strong>Deepak Pandey</strong>')}</p><p class="no">${p.no}</p></div></article>`).join('');
   $$('#cards canvas').forEach(dotCard)};
 $('#fil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=$$('#fil button').indexOf(b);show(cats[i]);$$('#fil button')[i].focus()});
-show('All');
+show('All');$$('.pp canvas').forEach(dotCard);
 // Open a project, step through the list
 const pj=$('#pj');
 const open=i=>{const p=projects[i=(i+projects.length)%projects.length];
