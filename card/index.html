@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Deepak Pandey: contact and website</title>
+<link rel="preload" href="../anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Literata;src:url(../literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(../anek-latin.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f0,#14201f);--card:light-dark(#fff,#1e2b2a);--ink:light-dark(#1d2524,#eef1ec);--soft:light-dark(#566260,#b0bcb8);--line:light-dark(#d9dcd6,#3a4847);--teal:light-dark(#0e5257,#8accc8);--tint:light-dark(#dfeae8,#2c4745)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px 20px;background:var(--bg);color:var(--ink);font:400 18px/1.5 "Anek Latin",system-ui,sans-serif}
+main{width:100%;max-width:400px;text-align:center}
+.ph{display:block;width:148px;height:148px;margin:0 auto 20px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:var(--tint);outline:2px solid var(--teal);outline-offset:4px}
+h1{margin:0;font:500 38px/1.1 Literata,Georgia,serif}
+p{margin:0}.fel{margin-top:10px;text-wrap:balance;font-weight:600;color:var(--teal)}.org{color:var(--soft)}
+.go{display:grid;gap:14px;margin:30px 0 14px}
+.b{display:flex;align-items:center;justify-content:center;gap:14px;min-height:66px;padding:0 20px;border:2px solid var(--teal);border-radius:33px;background:none;color:var(--teal);font:600 20px "Anek Latin",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.b svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#save{background:var(--teal);color:var(--bg)}
+.b:focus-visible,.d a:focus-visible{outline:3px solid #f26a21;outline-offset:3px}
+#say{min-height:3em;color:var(--soft);font-size:16.5px}
+.d{display:grid;border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+.d a{display:inline-grid;place-items:center;min-height:44px;color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<img class="ph" src="../deepak-profile.webp" width="720" height="900" alt="Deepak Pandey">
+<h1>Deepak Pandey</h1>
+<p class="fel">PhD Scholar, ANRF-CII Prime Minister’s Fellow</p>
+<p class="org">IDEA Lab, Department of Design, IIT Kanpur</p>
+<div class="go">
+<button class="b" id="save" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M2.5 20c.6-4 3.6-6 7.5-6 1.6 0 3 .3 4.2 1M18.5 14v7M15 17.5h7"/></svg>Save my contact</button>
+<a class="b" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3z"/></svg>Visit my website</a>
+</div>
+<p id="say" role="status"></p>
+<div class="d"><a id="tel" hidden></a><a href="mailto:deepaka24@iitk.ac.in">deepaka24@iitk.ac.in</a></div>
+</main>
+<script>
+// The phone number is not stored on this page. It comes only from the printed QR code, after the # sign.
+const m=location.hash.match(/^#(91\d{10})$/),tel=m?'+'+m[1]:'',say=document.getElementById('say'),t=document.getElementById('tel');
+if(tel){t.hidden=false;t.href='tel:'+tel;t.textContent=tel.replace(/^(\+91)(\d{5})(\d{5})$/,'$1 $2 $3')}
+document.getElementById('save').addEventListener('click',()=>{
+  const v=['BEGIN:VCARD','VERSION:3.0','N:Pandey;Deepak;;;','FN:Deepak Pandey','ORG:IIT Kanpur;IDEA Lab, Department of Design'.replace(',','\\,'),'TITLE:PhD Scholar\\, ANRF-CII Prime Minister’s Fellow',...(tel?['TEL;TYPE=CELL:'+tel]:[]),'EMAIL;TYPE=WORK:deepaka24@iitk.ac.in','URL:https://deepak-pandey-iitk.github.io/','END:VCARD',''].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard;charset=utf-8'}));a.download='Deepak-Pandey.vcf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  say.textContent='Now open the file Deepak-Pandey.vcf and tap Save or Add to contacts.'});
+</script>
+</body>
+</html>
