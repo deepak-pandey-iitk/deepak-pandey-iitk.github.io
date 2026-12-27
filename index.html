@@ -28,7 +28,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 #bg :is(path,rect,circle,ellipse):not(.d){stroke-dasharray:1.002;stroke-dashoffset:var(--o,0)}
 #bg .l{stroke-width:.7}#bg .d{stroke-width:1;stroke-dasharray:7 6}#bg text{fill:currentColor;stroke:none;font:20px Literata,Georgia,serif}
 main :is(section:not(#sensor),.step) :is(h1,h2,h3,p,time,figcaption){text-shadow:0 0 5px var(--bg),0 0 5px var(--bg),0 0 9px var(--bg),0 0 12px var(--bg)}
-#cards :is(h3,p),dialog :is(h3,p){text-shadow:none!important}.aw :is(h3,p),#stages .rg :is(h3,p),.mn :is(h3,p){text-shadow:none!important}
+#cards :is(h3,p),dialog :is(h3,p){text-shadow:none!important}.aw :is(h3,p),#stages .rg :is(h3,p),.mn :is(h3,p),.en figure p{text-shadow:none!important}
 @media(max-width:800px){#bg svg{width:760px;height:475px;top:auto;bottom:0}#bg svg:nth-child(even){left:auto;right:0}#bg{opacity:.13}}
 body{position:relative;margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Anek Latin",system-ui,sans-serif;overflow-x:clip}
 .w{max-width:1200px;margin:auto;padding-inline:clamp(18px,4vw,32px)}
@@ -41,7 +41,7 @@ a{color:var(--teal);text-underline-offset:.2em}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .meta{color:var(--soft);font-size:16px;margin:2px 0 8px}
 .ic{width:18px;height:18px;flex:none;fill:currentColor}
-main :is(p,h1,h2,h3,time,.links,.pa button,dl),footer :is(p,h2,address){zoom:var(--z,1)}
+main :is(p,h1,h2,h3,time,.links,.pa button,.pt button,dl),footer :is(p,h2,address){zoom:var(--z,1)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -142,6 +142,61 @@ h1{font-size:clamp(42px,5.4vw,72px);line-height:1;font-weight:500;margin:0 0 .28
 <ol class="rs"><li><canvas data-a="9" aria-hidden="true"></canvas><h3>Design</h3><p>Start from the patient and the clinician. Sketch, model and compare ideas until the product fits the hand, the body and the task.</p><p class="t">Sketching, SolidWorks, 3D printed models</p></li>
 <li><canvas data-a="10" aria-hidden="true"></canvas><h3>Development</h3><p>Turn the chosen idea into a working device, with its soft parts, sensors, electronics and software.</p><p class="t">Soft materials, stretchable sensors, Arduino, Python, machine learning</p></li>
 <li><canvas data-a="11" aria-hidden="true"></canvas><h3>Testing in patient use</h3><p>Check safety and strength on the bench first. Then study how patients and clinicians use the product, and improve it.</p><p class="t">Tensile testing, data acquisition, microscopy, user feedback</p></li></ol></div></section>
+
+<style>
+#endoscope h2{text-wrap:balance}
+#endoscope .st{color:var(--rose);font-weight:600;font-size:18px;margin:0 0 12px}
+#endoscope .big{font:400 clamp(20px,2.3vw,26px)/1.5 Literata,Georgia,serif;max-width:36em;margin-bottom:30px}
+.en{display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:clamp(22px,3.4vw,44px);align-items:start}
+.en figure{margin:0;background:var(--tint);border-radius:14px;padding:16px 16px 18px}
+#esk{display:block;width:100%;height:auto;fill:none;stroke:var(--teal);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#esk .h{stroke-width:.7;opacity:.6}#esk .w{stroke-width:2.6}#esk .c{stroke-width:.9;stroke-dasharray:12 4 2 4;opacity:.65}#esk .l{stroke:var(--rose);stroke-width:1;stroke-dasharray:5 4}
+#esk .tis{fill:color-mix(in srgb,var(--rose),transparent 84%);stroke:none}#esk .s{fill:var(--bg)}#esk .k{fill:var(--teal)}#esk .li{stroke:var(--rose)}#esk .li circle{fill:color-mix(in srgb,var(--rose),transparent 65%)}#esk .le :is(path,circle){fill:color-mix(in srgb,var(--teal),transparent 82%)}
+#esk .d{stroke-width:1.2}#esk .d2{stroke-width:1}#esk .d text{fill:var(--ink);stroke:var(--tint);stroke-width:4;paint-order:stroke;font:italic 500 20px Literata,Georgia,serif}
+#esk .v{fill:color-mix(in srgb,var(--rose),var(--bg) 62%);stroke:none}#esk .v0{fill:var(--deep);stroke:none}#evr{stroke:var(--rose);stroke-width:2}
+#esk .n{cursor:pointer}#esk .n circle{fill:var(--bg);stroke:var(--teal);stroke-width:2}#esk .n text{fill:var(--ink);stroke:none;font:600 17px "Anek Latin",sans-serif;text-anchor:middle;dominant-baseline:central}
+#esk [data-p]{transition:opacity .25s}#esk.on [data-p]:not(.hi){opacity:.22}#esk .n.hi circle{fill:var(--teal)}#esk .n.hi text{fill:var(--bg)}
+.cap{display:grid;grid-template-columns:1fr 1fr;font-size:16px;color:var(--soft);text-align:center;margin:2px 0 14px}.cap span:first-child{padding-right:6%}.cap span:last-child{padding-left:18%}
+.en label{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-weight:550}.en input{flex:1 1 180px;height:44px;margin:0;accent-color:var(--teal);cursor:pointer}
+.pt{list-style:none;margin:0;padding:0}.pt button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 14px;width:100%;padding:12px;border:0;border-radius:10px;background:none;color:var(--ink);font:400 17px/1.45 "Anek Latin",sans-serif;text-align:left;cursor:pointer}
+.pt b{grid-row:span 2;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--teal);font-size:17px}.pt strong{font-size:18.5px;font-weight:650}
+.pt button:hover,.pt [aria-pressed=true]{background:var(--tint)}.pt [aria-pressed=true] b{background:var(--teal);color:var(--bg)}
+.ob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:38px}.ob h3{font-size:22px;margin-bottom:8px}.ob p{margin:0}
+@media(max-width:800px){.en,.ob{grid-template-columns:minmax(0,1fr)}.en figure{padding:10px 10px 16px}#esk .n circle{r:21px}#esk .n text{font-size:26px}#esk .d text{font-size:27px}}
+</style>
+<section id="endoscope"><div class="w"><h2>Miniaturized endoscope for visualization of narrow biological lumens</h2>
+<p class="st">PhD project, in progress at the IDEA Lab, IIT Kanpur</p>
+<p class="big">Many passages in the body are too narrow, curved or delicate for a conventional endoscope. This project studies how to shrink the instrument while keeping a clear image, useful light and safe movement through the lumen.</p>
+<div class="en"><figure><svg id="esk" viewBox="0 30 640 438" role="img" aria-label="Concept sketch of a thin endoscope inside a narrowing passage, with a front view of its tip and the image it would give">
+<defs><clipPath id="ecl"><path d="M-20 66C120 68 200 92 300 101C400 109 500 116 660 110L660 212C500 206 400 213 300 221C200 230 120 254 -20 256Z"/></clipPath><clipPath id="ew"><path d="M0 0H640V300H0z"/></clipPath><linearGradient id="elg" x1="0" x2="1"><stop stop-color="var(--rose)" stop-opacity=".5"/><stop offset="1" stop-color="var(--rose)" stop-opacity="0"/></linearGradient><clipPath id="ecv"><circle cx="512" cy="384" r="62"/></clipPath></defs>
+<g clip-path="url(#ew)">
+<g data-p="5"><path class="tis" d="M-20 66C120 68 200 92 300 101C400 109 500 116 660 110V34H-20zM-20 290H660V212C500 206 400 213 300 221C200 230 120 254 -20 256z"/><g class="h"><path d="M10 34l-16 31M10 290l-16 -31"/><path d="M27 34l-16 33M27 290l-16 -33"/><path d="M44 34l-16 35M44 290l-16 -35"/><path d="M61 34l-16 37M61 290l-16 -37"/><path d="M78 34l-16 39M78 290l-16 -39"/><path d="M95 34l-16 41M95 290l-16 -41"/><path d="M112 34l-16 42M112 290l-16 -42"/><path d="M129 34l-16 44M129 290l-16 -44"/><path d="M146 34l-16 46M146 290l-16 -46"/><path d="M163 34l-16 48M163 290l-16 -48"/><path d="M180 34l-16 50M180 290l-16 -50"/><path d="M197 34l-16 52M197 290l-16 -52"/><path d="M214 34l-16 54M214 290l-16 -54"/><path d="M231 34l-16 56M231 290l-16 -56"/><path d="M248 34l-16 58M248 290l-16 -58"/><path d="M265 34l-16 59M265 290l-16 -59"/><path d="M282 34l-16 61M282 290l-16 -61"/><path d="M299 34l-16 63M299 290l-16 -63"/><path d="M316 34l-16 65M316 290l-16 -65"/><path d="M333 34l-16 67M333 290l-16 -67"/><path d="M350 34l-16 68M350 290l-16 -68"/><path d="M367 34l-16 68M367 290l-16 -68"/><path d="M384 34l-16 68M384 290l-16 -68"/><path d="M401 34l-16 68M401 290l-16 -68"/><path d="M418 34l-16 68M418 290l-16 -68"/><path d="M435 34l-16 68M435 290l-16 -68"/><path d="M452 34l-16 68M452 290l-16 -68"/><path d="M469 34l-16 68M469 290l-16 -68"/><path d="M486 34l-16 68M486 290l-16 -68"/><path d="M503 34l-16 68M503 290l-16 -68"/><path d="M520 34l-16 68M520 290l-16 -68"/><path d="M537 34l-16 68M537 290l-16 -68"/><path d="M554 34l-16 68M554 290l-16 -68"/><path d="M571 34l-16 68M571 290l-16 -68"/><path d="M588 34l-16 68M588 290l-16 -68"/><path d="M605 34l-16 68M605 290l-16 -68"/><path d="M622 34l-16 68M622 290l-16 -68"/><path d="M639 34l-16 68M639 290l-16 -68"/></g><path class="w" d="M-20 66C120 68 200 92 300 101C400 109 500 116 660 110"/><path class="w" d="M660 212C500 206 400 213 300 221C200 230 120 254 -20 256"/></g>
+<path class="c" d="M0 161H640"/>
+<g clip-path="url(#ecl)"><g id="esc">
+<path data-p="3" fill="url(#elg)" stroke="none" d="M302 161L520 84V238z"/><path data-p="3" class="l" d="M302 161L500 91M302 161L500 231"/>
+<g data-p="1"><path class="s" d="M-200 127H222V195H-200z"/><g class="h"><path d="M-190 129q7 32 0 64"/><path d="M-177 129q7 32 0 64"/><path d="M-164 129q7 32 0 64"/><path d="M-151 129q7 32 0 64"/><path d="M-138 129q7 32 0 64"/><path d="M-125 129q7 32 0 64"/><path d="M-112 129q7 32 0 64"/><path d="M-99 129q7 32 0 64"/><path d="M-86 129q7 32 0 64"/><path d="M-73 129q7 32 0 64"/><path d="M-60 129q7 32 0 64"/><path d="M-47 129q7 32 0 64"/><path d="M-34 129q7 32 0 64"/><path d="M-21 129q7 32 0 64"/><path d="M-8 129q7 32 0 64"/><path d="M5 129q7 32 0 64"/><path d="M18 129q7 32 0 64"/><path d="M31 129q7 32 0 64"/><path d="M44 129q7 32 0 64"/><path d="M57 129q7 32 0 64"/><path d="M70 129q7 32 0 64"/><path d="M83 129q7 32 0 64"/><path d="M96 129q7 32 0 64"/><path d="M109 129q7 32 0 64"/><path d="M122 129q7 32 0 64"/><path d="M135 129q7 32 0 64"/><path d="M148 129q7 32 0 64"/><path d="M161 129q7 32 0 64"/><path d="M174 129q7 32 0 64"/><path d="M187 129q7 32 0 64"/><path d="M200 129q7 32 0 64"/></g></g>
+<path class="s" d="M222 127H292Q304 127 304 140V182Q304 195 292 195H222z"/>
+<g data-p="2" class="li"><path d="M-200 135H303M-200 187H303"/><path d="M304 135l16 -5M304 135l17 2M304 187l16 5M304 187l17 -2"/></g>
+<g data-p="4"><path class="k" d="M234 145h13v32h-13z"/><path d="M-200 161H234"/></g>
+<g data-p="3" class="le"><path d="M262 144q8 17 0 34q-8 -17 0 -34zM281 144q-7 17 0 34h6v-34z"/><path d="M299 146v30"/></g>
+</g></g>
+<g id="ecn"><g class="n" data-p="1"><circle cx="198" cy="161" r="15"/><text x="198" y="161">1</text></g><g class="n" data-p="4"><circle cx="241" cy="94" r="15"/><text x="241" y="94">4</text></g><g class="n" data-p="2"><circle cx="196" cy="232" r="15"/><text x="196" y="232">2</text></g><path class="d2" d="M241 109V143M209 220L236 189"/></g>
+<g id="edm" class="d"><path d="M34 127V195"/><path d="M30 135l4-8 4 8M30 187l4 8 4-8"/><text x="43" y="166">D</text></g>
+<g class="d"><path d="M600 113V209"/><path d="M596 121l4-8 4 8M596 201l4 8 4-8"/><text x="609" y="166">d</text></g>
+</g>
+<g><circle class="c" cx="150" cy="384" r="78"/><circle class="s" cx="150" cy="384" r="56"/><g data-p="3" class="le"><circle cx="150" cy="384" r="27"/><circle cx="150" cy="384" r="17"/></g><g data-p="4"><path class="k" d="M140 376h20v16h-20z"/></g><g data-p="2" class="li"><circle cx="192.0" cy="384.0" r="6.5"/><circle cx="179.7" cy="413.7" r="6.5"/><circle cx="150.0" cy="426.0" r="6.5"/><circle cx="120.3" cy="413.7" r="6.5"/><circle cx="108.0" cy="384.0" r="6.5"/><circle cx="120.3" cy="354.3" r="6.5"/><circle cx="150.0" cy="342.0" r="6.5"/><circle cx="179.7" cy="354.3" r="6.5"/></g><path class="c" d="M60 384H240M150 300V466"/></g>
+<g clip-path="url(#ecv)"><circle class="v" cx="512" cy="384" r="62"/><g id="evr"></g><circle class="v0" cx="512" cy="384" r="9"/></g><circle class="w" cx="512" cy="384" r="62"/>
+<path class="c" d="M244 384H440"/><path d="M432 379l9 5-9 5"/>
+<g class="n" data-p="3"><circle cx="404" cy="161" r="15"/><text x="404" y="161">3</text></g><g class="n" data-p="5"><circle cx="520" cy="54" r="15"/><text x="520" y="54">5</text></g>
+</svg>
+<div class="cap"><span>Front view of the tip</span><span>View inside the lumen</span></div>
+<label for="ein">Insert the endoscope <input id="ein" type="range" min="0" max="100" value="70"></label>
+<p class="meta" style="margin:10px 0 0">Concept sketch, not to scale. It shows a general layout, not the final design. D is the outer diameter of the endoscope, d is the lumen diameter.</p></figure>
+<ol class="pt"><li><button type="button" aria-pressed="false" data-p="1"><b aria-hidden="true">1</b><strong>Flexible shaft</strong><span>Must push forward and turn without buckling, yet bend easily along the passage.</span></button></li><li><button type="button" aria-pressed="false" data-p="2"><b aria-hidden="true">2</b><strong>Illumination</strong><span>Must light the tissue evenly, with little glare and little heat at the tip.</span></button></li><li><button type="button" aria-pressed="false" data-p="3"><b aria-hidden="true">3</b><strong>Optics</strong><span>Need a wide field of view and enough depth of field at a very short working distance.</span></button></li><li><button type="button" aria-pressed="false" data-p="4"><b aria-hidden="true">4</b><strong>Image sensor</strong><span>Sets the sampling limit. Pixel size and active area compete for the same small diameter.</span></button></li><li><button type="button" aria-pressed="false" data-p="5"><b aria-hidden="true">5</b><strong>Lumen wall</strong><span>Curved, wet and soft. The contact force must stay low to avoid injury.</span></button></li></ol></div>
+<div class="ob"><div><h3>Why it is difficult</h3><p>Every function competes for the same cross-section. A smaller aperture collects less light and lowers the diffraction-limited resolution. For a shaft of the same proportions, bending stiffness falls with the fourth power of its diameter.</p></div>
+<div><h3>Design approach</h3><p>Optics, illumination, shaft mechanics and packaging are treated as one coupled problem. The clinical need sets the limits on diameter, reach and bend radius, and each subsystem is then traded off within them.</p></div>
+<div><h3>Performance measures</h3><p>Outer diameter and minimum bend radius. Field of view, depth of field, resolution and distortion. Uniformity of light and tip temperature. Insertion force and contact force on the wall.</p></div></div>
+</div></section>
 
 <style>
 .fil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
@@ -535,8 +590,14 @@ addEventListener('theme',go);
 const size=()=>{const k=Math.min(devicePixelRatio||1,2);[R,RW,RH]=fit(rc);[K,KW,KH]=fit(kc);[S,SW,SH]=fit(sc);R.k=K.k=S.k=k;go()};
 const ro=new ResizeObserver(size);ro.observe(rc);ro.observe(kc);ro.observe(sc);set('wave');
 const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen){last=performance.now();go()}});io.observe($('#sensor'))}
+// Miniaturized endoscope sketch: slide it in, or pick a part
+{const sk=$('#esk'),rg=$('#evr'),ein=$('#ein'),bt=$$('.pt button');
+const go=()=>{const v=ein.value/100,x=v*170-120;$('#esc').setAttribute('transform',`translate(${x})`);$('#ecn').setAttribute('transform',`translate(${x})`);sk.querySelector('.n[data-p="3"]').setAttribute('transform',`translate(${x})`);
+  rg.innerHTML=[0,1,2,3,4].map(k=>{const q=((k/5+v*1.6)%1),z=9+58*q**1.7;return`<path opacity="${(.25+.75*q).toFixed(2)}" d="M${Array.from({length:37},(_,i)=>{const a=i/36*TAU,w=z*(1+.07*Math.sin(a*3+k)+.04*Math.sin(a*5+k*2));return`${(512+w*Math.cos(a)).toFixed(1)} ${(384+w*Math.sin(a)).toFixed(1)}`}).join('L')}Z"/>`}).join('')};
+const pick=p=>{const same=bt.some(b=>b.dataset.p===p&&b.getAttribute('aria-pressed')==='true');bt.forEach(b=>b.setAttribute('aria-pressed',!same&&b.dataset.p===p));sk.classList.toggle('on',!same);sk.querySelectorAll('[data-p]').forEach(e=>e.classList.toggle('hi',!same&&e.dataset.p===p))};
+bt.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.p)));sk.addEventListener('click',e=>{const n=e.target.closest('.n');if(n)pick(n.dataset.p)});ein.addEventListener('input',go);setTimeout(go)}
 // Background sketches draw themselves, hold, then fade as the page scrolls
-{const sh=$$('#bg svg'),dense=$$('#papers,#research,#stages,#mentors');let f=0,was=-1;
+{const sh=$$('#bg svg'),dense=$$('#papers,#research,#endoscope,#stages,#mentors');let f=0,was=-1;
 const ink=()=>{f=0;const v=scrollY/(innerHeight*1.25)+.35,n=Math.floor(v),q=v-n,i=n%sh.length,o=Math.max(0,Math.min(1,(1-q)/.22)),d=still||n===0?0:1-Math.min(1,q/.42);
   if(i!==was){if(was>=0)sh[was].style.visibility='hidden';sh[i].style.visibility='visible';was=i}
   const mid=innerHeight/2,busy=dense.some(e=>{const b=e.getBoundingClientRect();return b.top<mid&&b.bottom>mid});sh[i].style.opacity=(o*(busy?.5:1)).toFixed(3);sh[i].style.setProperty('--o',(d*1.002).toFixed(3))};
