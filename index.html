@@ -344,16 +344,19 @@ dialog::backdrop{background:#0b1514e6}
 <p class="n">A simulation to show the idea, not measured data. ΔR/R₀ is the change in the sensor’s resistance.</p></div></section>
 
 <style>
-.mn{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.mn article{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
-.mn b{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--teal);color:var(--bg);font:550 25px Literata,Georgia,serif}
-.mn h3{font-size:24px}.mn p{margin:6px 0 0}.mn .r{color:var(--rose);font-weight:600;margin:0 0 2px}
-@media(max-width:800px){.mn{grid-template-columns:minmax(0,1fr)}.mn article{grid-template-columns:minmax(0,1fr);gap:14px}}
+.mn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.mn article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
+.mn :is(b,img){display:grid;place-items:center;width:136px;height:136px;border-radius:50%;margin-bottom:20px;outline:2px solid var(--teal);outline-offset:4px}
+.mn img{object-fit:cover}.mn b{background:var(--teal);color:var(--bg);font:550 42px Literata,Georgia,serif}
+.mn h3{font-size:24px}.mn p{margin:6px 0 0}.mn .r{color:var(--rose);font-weight:600;margin:0 0 2px}.mn .q{color:var(--soft);font-size:16px}
+.co{margin:22px 0 0;max-width:62ch}
+@media(max-width:900px){.mn{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="mentors"><div class="w"><h2>Mentors</h2><div class="mn">
-<article><b aria-hidden="true">JR</b><div><p class="r">PhD mentor</p><h3>Prof. J. Ramkumar</h3><p>Mechanical Engineering and Design, IIT Kanpur. He leads the IDEA Lab, where I do my PhD research.</p><div class="go"><a href="https://home.iitk.ac.in/~jrkumar/">Visit his page</a></div></div></article>
-<article><b aria-hidden="true">VM</b><div><p class="r">Industry mentor</p><h3>Veol Medical Technologies</h3><p>Navi Mumbai. The company works on devices for minimally invasive gynaecology, and is the industry partner for my Prime Minister’s Fellowship.</p></div></article>
-</div></div></section>
+<article><b aria-hidden="true">JR</b><p class="r">PhD mentor</p><h3>Prof. J. Ramkumar</h3><p>Mechanical Engineering and Design, IIT Kanpur. He leads the IDEA Lab, where I do my PhD research.</p><div class="go"><a href="https://home.iitk.ac.in/~jrkumar/">Visit his page</a></div></article>
+<article><img src="nikhil-katre.jpg" width="384" height="384" loading="lazy" alt="Nikhil Katre"><p class="r">Industry mentor</p><h3>Mr. Nikhil Katre</h3><p>Director, R&amp;D, Veol Medical Technologies</p><p class="q">M.Des. (IISc), B.E. (Production Engineering)</p></article>
+<article><img src="mangesh-patankar.jpg" width="368" height="368" loading="lazy" alt="Mangesh Patankar"><p class="r">Industry mentor</p><h3>Mr. Mangesh Patankar</h3><p>Founder, Veol Medical Technologies</p><p class="q">M.Tech. (IIT Bombay), B.E. (Mechanical), LL.B., PDGMLS, PGDIPR</p></article>
+</div><p class="co">Veol Medical Technologies, Navi Mumbai, works on devices for minimally invasive gynaecology. It is the industry partner for my Prime Minister’s Fellowship.</p></div></section>
 <dialog id="dlg" aria-label="Enlarged photo"><img alt=""><p></p><button type="button" data-s="-1">Previous</button><button type="button" data-s="1">Next</button><button type="button">Close</button></dialog>
 </main>
 
