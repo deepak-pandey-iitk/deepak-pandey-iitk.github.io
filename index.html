@@ -28,7 +28,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 #bg :is(path,rect,circle,ellipse):not(.d){stroke-dasharray:1.002;stroke-dashoffset:var(--o,0)}
 #bg .l{stroke-width:.7}#bg .d{stroke-width:1;stroke-dasharray:7 6}#bg text{fill:currentColor;stroke:none;font:20px Literata,Georgia,serif}
 main :is(section:not(#sensor),.step) :is(h1,h2,h3,p,time,figcaption){text-shadow:0 0 5px var(--bg),0 0 5px var(--bg),0 0 9px var(--bg),0 0 12px var(--bg)}
-#cards :is(h3,p),dialog :is(h3,p){text-shadow:none!important}.aw :is(h3,p){text-shadow:none!important}
+#cards :is(h3,p),dialog :is(h3,p){text-shadow:none!important}.aw :is(h3,p),#stages .rg :is(h3,p),.mn :is(h3,p){text-shadow:none!important}
 @media(max-width:800px){#bg svg{width:760px;height:475px;top:auto;bottom:0}#bg svg:nth-child(even){left:auto;right:0}#bg{opacity:.13}}
 body{position:relative;margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Anek Latin",system-ui,sans-serif;overflow-x:clip}
 .w{max-width:1200px;margin:auto;padding-inline:clamp(18px,4vw,32px)}
@@ -41,7 +41,7 @@ a{color:var(--teal);text-underline-offset:.2em}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .meta{color:var(--soft);font-size:16px;margin:2px 0 8px}
 .ic{width:18px;height:18px;flex:none;fill:currentColor}
-main :is(p,h1,h2,h3,time,.links,#pl button),footer :is(p,h2,address){zoom:var(--z,1)}
+main :is(p,h1,h2,h3,time,.links,.pa button,dl),footer :is(p,h2,address){zoom:var(--z,1)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -65,13 +65,13 @@ header .w{display:flex;align-items:center;gap:20px;min-height:64px}
 #bar{position:absolute;left:0;bottom:-2px;height:3px;width:100%;background:var(--rose);transform:scaleX(0);transform-origin:0 0}
 .brand{font:550 18px Literata,Georgia,serif;color:var(--ink);text-decoration:none;white-space:nowrap;margin-right:auto}
 nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 11px;border-radius:22px;color:var(--soft);text-decoration:none;font-size:16px}
+nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 9px;border-radius:22px;color:var(--soft);text-decoration:none;font-size:15.5px}
 nav a:hover{color:var(--ink)}
 nav a.on{background:var(--teal);color:var(--bg)}
 @media(max-width:800px){header .w{flex-wrap:wrap;gap:0}nav{order:3;width:100%;margin-inline:-10px}html{scroll-padding-top:110px}}
 </style>
 <header><div class="w"><a class="brand" href="#top">deepak_pandey</a>
-<nav aria-label="Main"><a href="#about">About</a><a href="#journey">Journey</a><a href="#research">Research</a><a href="#sensor">Master’s work</a><a href="#principles">Principles</a><a href="#projects">Patents</a><a href="#papers">Papers</a><a href="#awards">Awards</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav><button id="look" class="hb" type="button" aria-label="Colours and reading options" aria-expanded="false" aria-controls="opt"><svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><path d="M512 256c0 .9 0 1.8 0 2.7c-.4 36.5-33.6 61.3-70.1 61.3L344 320c-26.5 0-48 21.5-48 48c0 3.4 .4 6.7 1 9.9c2.1 10.2 6.5 20 10.8 29.9c6.1 13.8 12.1 27.5 12.1 42c0 31.8-21.6 60.7-53.4 62c-3.5 .1-7 .2-10.6 .2C114.6 512 0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM128 288a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm0-96a32 32 0 1 0 0-64 32 32 0 1 0 0 64zM288 96a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm96 96a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"/></svg></button><button id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button><i id="bar"></i>
+<nav aria-label="Main"><a href="#about">About</a><a href="#journey">Journey</a><a href="#research">Research</a><a href="#projects">Patents</a><a href="#papers">Papers</a><a href="#awards">Awards</a><a href="#stages">Device stages</a><a href="#gallery">Gallery</a><a href="#sensor">Master’s work</a><a href="#mentors">Mentors</a><a href="#contact">Contact</a></nav><button id="look" class="hb" type="button" aria-label="Colours and reading options" aria-expanded="false" aria-controls="opt"><svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><path d="M512 256c0 .9 0 1.8 0 2.7c-.4 36.5-33.6 61.3-70.1 61.3L344 320c-26.5 0-48 21.5-48 48c0 3.4 .4 6.7 1 9.9c2.1 10.2 6.5 20 10.8 29.9c6.1 13.8 12.1 27.5 12.1 42c0 31.8-21.6 60.7-53.4 62c-3.5 .1-7 .2-10.6 .2C114.6 512 0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM128 288a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm0-96a32 32 0 1 0 0-64 32 32 0 1 0 0 64zM288 96a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm96 96a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"/></svg></button><button id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button><i id="bar"></i>
 <div id="opt" hidden><p>Colour</p><div class="sw" role="group" aria-label="Colour"></div><p>Text size</p><div class="sz" role="group" aria-label="Text size"><button type="button" data-z="1">Normal</button><button type="button" data-z="1.15">Large</button><button type="button" data-z="1.3">Largest</button></div><label><input type="checkbox" id="calm"> Reduce movement</label></div></div></header>
 
 <style>
@@ -113,7 +113,7 @@ h1{font-size:clamp(42px,5.4vw,72px);line-height:1;font-weight:500;margin:0 0 .28
 <div class="w stage">
 <div class="view"><canvas id="dots" role="img" aria-label="A medical device drawn in 3D dots. Drag to turn it, move over it to scatter it, click for another"></canvas><button class="pp0" id="dev" type="button"></button></div>
 <div class="steps">
-<div class="step"><div><div class="hd"><div class="me"><svg viewBox="0 0 200 324" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="g" d="M10 0V324M20 0V324M30 0V324M40 0V324M50 0V324M60 0V324M70 0V324M80 0V324M90 0V324M100 0V324M110 0V324M120 0V324M130 0V324M140 0V324M150 0V324M160 0V324M170 0V324M180 0V324M190 0V324M0 12H200M0 22H200M0 32H200M0 42H200M0 52H200M0 62H200M0 72H200M0 82H200M0 92H200M0 102H200M0 112H200M0 122H200M0 132H200M0 142H200M0 152H200M0 162H200M0 172H200M0 182H200M0 192H200M0 202H200M0 212H200M0 222H200M0 232H200M0 242H200M0 252H200M0 262H200M0 272H200M0 282H200M0 292H200M0 302H200M0 312H200M0 322H200"/><path d="M0 123.6H200M76.4 0V123.6M0 76.4H76.4M47.2 76.4V123.6M200 123.6A123.6 123.6 0 0 0 76.4 0A76.4 76.4 0 0 0 0 76.4A47.2 47.2 0 0 0 47.2 123.6M0 324A200 200 0 0 0 200 123.6"/><path class="l" d="M0 324L200 0M0 0L200 324M108 0V324M0 70H200"/><ellipse class="d" cx="108" cy="72" rx="52" ry="66"/><circle class="d" cx="108" cy="72" r="82"/><path d="M14 16h40M14 11v10M54 11v10M184 96v90M179 96h10M179 186h10M18 150q10-14 20 0t20 0M150 20l20-10 18 9-20 10zM150 20v18l18 9V29M188 19v18l-20 10"/></svg><img src="deepak-pandey-cutout.webp" width="500" height="809" alt="Deepak Pandey in glasses and a grey jacket, on a drawn design grid"></div><div><h1>Deepak Pandey</h1>
+<div class="step"><div><div class="hd"><div class="me"><svg viewBox="0 0 200 324" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="g" d="M10 0V324M20 0V324M30 0V324M40 0V324M50 0V324M60 0V324M70 0V324M80 0V324M90 0V324M100 0V324M110 0V324M120 0V324M130 0V324M140 0V324M150 0V324M160 0V324M170 0V324M180 0V324M190 0V324M0 12H200M0 22H200M0 32H200M0 42H200M0 52H200M0 62H200M0 72H200M0 82H200M0 92H200M0 102H200M0 112H200M0 122H200M0 132H200M0 142H200M0 152H200M0 162H200M0 172H200M0 182H200M0 192H200M0 202H200M0 212H200M0 222H200M0 232H200M0 242H200M0 252H200M0 262H200M0 272H200M0 282H200M0 292H200M0 302H200M0 312H200M0 322H200"/><path d="M0 123.6H200M76.4 0V123.6M0 76.4H76.4M47.2 76.4V123.6M200 123.6A123.6 123.6 0 0 0 76.4 0A76.4 76.4 0 0 0 0 76.4A47.2 47.2 0 0 0 47.2 123.6M0 324A200 200 0 0 0 200 123.6"/><path class="l" d="M0 324L200 0M0 0L200 324M108 0V324M0 70H200"/><ellipse class="d" cx="108" cy="72" rx="52" ry="66"/><circle class="d" cx="108" cy="72" r="82"/><path d="M14 16h40M14 11v10M54 11v10M184 96v90M179 96h10M179 186h10M18 150q10-14 20 0t20 0M150 20l20-10 18 9-20 10zM150 20v18l18 9V29M188 19v18l-20 10"/></svg><img src="deepak-portrait.webp" width="500" height="809" alt="Deepak Pandey in glasses and a grey jacket, on a drawn design grid"></div><div><h1>Deepak Pandey</h1>
 <p class="fel">ANRF-CII Prime Minister’s Fellow for Doctoral Research</p></div></div>
 <p class="role">PhD researcher in design at <strong>IIT Kanpur</strong>, working on medical devices, medical products and medical robotics.</p>
 <div class="links"><a href="mailto:deepaka24@iitk.ac.in"><svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>Email</a><a href="https://scholar.google.com/citations?user=cfPjW40AAAAJ"><svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><path d="M390.9 298.5c0 0 0 .1 .1 .1c9.2 19.4 14.4 41.1 14.4 64C405.3 445.1 338.5 512 256 512s-149.3-66.9-149.3-149.3c0-22.9 5.2-44.6 14.4-64h0c1.7-3.6 3.6-7.2 5.6-10.7c4.4-7.6 9.4-14.7 15-21.3c27.4-32.6 68.5-53.3 114.4-53.3c33.6 0 64.6 11.1 89.6 29.9c9.1 6.9 17.4 14.7 24.8 23.5c5.6 6.6 10.6 13.8 15 21.3c2 3.4 3.8 7 5.5 10.5zm26.4-18.8c-30.1-58.4-91-98.4-161.3-98.4s-131.2 40-161.3 98.4L0 202.7 256 0 512 202.7l-94.7 77.1z"/></svg>Google Scholar</a><a href="https://www.linkedin.com/in/deepak-pandey-817474114/"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>LinkedIn</a><a href="https://github.com/deepak-pandey-iitk"><svg class="ic" viewBox="0 0 496 512" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>GitHub</a></div>
@@ -138,43 +138,6 @@ h1{font-size:clamp(42px,5.4vw,72px);line-height:1;font-weight:500;margin:0 0 .28
 <ol class="rs"><li><canvas data-a="9" aria-hidden="true"></canvas><h3>Design</h3><p>Start from the patient and the clinician. Sketch, model and compare ideas until the product fits the hand, the body and the task.</p><p class="t">Sketching, SolidWorks, 3D printed models</p></li>
 <li><canvas data-a="10" aria-hidden="true"></canvas><h3>Development</h3><p>Turn the chosen idea into a working device, with its soft parts, sensors, electronics and software.</p><p class="t">Soft materials, stretchable sensors, Arduino, Python, machine learning</p></li>
 <li><canvas data-a="11" aria-hidden="true"></canvas><h3>Testing in patient use</h3><p>Check safety and strength on the bench first. Then study how patients and clinicians use the product, and improve it.</p><p class="t">Tensile testing, data acquisition, microscopy, user feedback</p></li></ol></div></section>
-
-<style>
-#sensor{background:var(--deep);color:#fff}
-#sensor h2{border:0;padding:0;margin-bottom:12px}
-.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);margin-top:8px}
-.lab canvas,#sig{display:block;width:100%;color:var(--cell);outline:0 solid var(--hot);touch-action:pan-y}
-#robot,#skin{height:clamp(300px,31vw,390px);cursor:grab}#robot:active,#skin:active{cursor:grabbing}
-#sig{height:184px;margin-top:6px}
-#sensor{padding-block:44px}
-.mv{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
-.mv button{min-height:44px;padding:0 20px;border:1px solid #ffffff80;border-radius:22px;background:none;color:#fff;font:500 16px "Anek Latin",sans-serif;cursor:pointer}
-.mv button:not([aria-pressed=true]):hover{background:#ffffff26}.mv [aria-pressed=true]{background:#fff;color:var(--deep)}
-#sensor .n{margin:14px 0 0;color:#ffffffd0;font-size:16px}
-@media(max-width:800px){.lab{grid-template-columns:minmax(0,1fr)}#robot{height:360px}#skin{height:220px}}
-</style>
-<section id="sensor"><div class="w"><h2>Master’s work: electronic skin for soft robots</h2><p>For my M.Tech. I made a highly stretchable strain sensor. Here is how such a skin lets a soft robot feel itself move. Pull a hand or a foot: the patch stretches, and its signal changes. The large patch shows the limb that is moving most.</p>
-<div class="mv" id="mv" role="group" aria-label="Robot movement"><button type="button" data-v="wave">Wave</button><button type="button" data-v="walk">Walk</button><button type="button" data-v="reach">Reach</button><button type="button" data-v="rest">Rest</button></div>
-<div class="lab"><canvas id="robot" role="img" aria-label="A soft robot with segmented arms and legs. Electronic skin on each limb stretches as it moves"></canvas><canvas id="skin" role="img" aria-label="Enlarged electronic skin patch that stretches with the moving limb"></canvas></div>
-<canvas id="sig" role="img" aria-label="Four signal lines, one for each arm and leg, rising as the electronic skin stretches"></canvas>
-<p class="n">A simulation to show the idea, not measured data. ΔR/R₀ is the change in the sensor’s resistance.</p></div></section>
-
-
-<style>
-.pr{display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:clamp(20px,3vw,42px);align-items:start}
-.pr canvas{display:block;width:100%;aspect-ratio:320/176;border-radius:12px;background:var(--tint);color:var(--teal);outline:0 solid var(--rose);touch-action:pan-y}
-#pd{min-height:11.5em;padding-top:20px}
-#pd h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:8px}
-#pd p{max-width:60ch;margin:0 0 8px}
-#pd .g{color:var(--teal);font-weight:600}
-#pl button{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 14px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:500 18px/1.25 "Anek Latin",sans-serif;text-align:left;cursor:pointer}
-#pl button:not([aria-pressed=true]):hover{background:var(--tint)}
-#pl [aria-pressed=true]{background:var(--teal);color:var(--bg);border-radius:8px;border-color:transparent}
-@media(max-width:800px){.pr{grid-template-columns:minmax(0,1fr)}#pl{order:-1;display:grid;grid-template-columns:1fr 1fr;gap:6px}#pl button{border:1px solid var(--line);border-radius:8px;font-size:16px;padding:6px 12px}}
-</style>
-<section id="principles"><div class="w"><h2>Design principles for medical products</h2>
-<div class="pr"><div><canvas id="pc" data-a="3" aria-hidden="true"></canvas><div id="pd" aria-live="polite"></div></div><div id="pl" role="group" aria-label="Choose a principle"></div></div>
-<p class="meta" style="margin-top:22px">ISO 13485 covers the quality management system that this work sits in. The standards here are guides to good practice, not a claim of certification.</p></div></section>
 
 <style>
 .fil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
@@ -226,15 +189,43 @@ h1{font-size:clamp(42px,5.4vw,72px);line-height:1;font-weight:500;margin:0 0 .28
 </ol><p class="meta" style="margin-top:18px">The 2025 and 2019 pictures are simple drawings of the topic, not figures from the articles.</p></div></section>
 
 <style>
-.aw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.aw div{background:var(--tint);border-radius:14px;padding:26px}
-.aw p{margin:8px 0 0}
-@media(max-width:680px){.aw{grid-template-columns:minmax(0,1fr)}}
+.aw{display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:22px}
+.aw article{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.aw .im{display:block;width:100%;padding:0;border:0;background:none;overflow:hidden;cursor:pointer}
+.aw img{display:block;width:100%;height:auto;transition:transform .4s}.aw .im:hover img{transform:scale(1.03)}
+.aw #medal img{aspect-ratio:1/1.02;object-fit:cover;object-position:50% 34%}
+.aw .tx{padding:24px 26px 26px}.aw h3{font-size:clamp(22px,2.3vw,28px)}.aw p{margin:10px 0 0}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.go a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--teal);border-radius:22px;text-decoration:none;font-weight:550;background:var(--bg)}
+.go a:first-child{background:var(--teal);color:var(--bg)}.go a:hover{text-decoration:underline}
+@media(max-width:800px){.aw{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="awards"><div class="w"><h2>Awards</h2><div class="aw">
-<div><h3>Prime Minister’s Fellowship for Doctoral Research</h3><p>ANRF-CII fellowship supporting my PhD at IIT Kanpur.</p></div>
-<div><h3>University Gold Medal, B.Tech. Mechanical Engineering</h3><p>Presented by the Governor of Uttar Pradesh, Smt. Anandiben Patel, for academic excellence in the 2015 to 2019 session.</p></div>
+<article><a class="im" href="https://www.primeministerfellowshipscheme.in/"><img src="pm-fellowship-website.jpg" width="1181" height="640" loading="lazy" alt="Home page of the ANRF-CII Prime Minister’s Fellowship for Doctoral Research website"></a><div class="tx"><h3>Prime Minister’s Fellowship for Doctoral Research</h3><p>A fellowship of the Anusandhan National Research Foundation (ANRF) and the Confederation of Indian Industry (CII). It supports my PhD at IIT Kanpur together with an industry partner, Veol Medical Technologies.</p><div class="go"><a href="https://www.primeministerfellowshipscheme.in/">Visit the fellowship website</a><a href="https://www.primeministerfellowshipscheme.in/pdf/Results_Prime-Minister-Fellowship-for-Doctoral-Research-Nov-2025.pdf">See the results list, November 2025</a></div></div></article>
+<article id="medal"><button class="im" type="button" aria-label="Enlarge the gold medal photo"><img src="university-gold-medal.jpg" width="360" height="537" loading="lazy" alt="Deepak Pandey receiving his University Gold Medal certificate on stage at the convocation"></button><div class="tx"><h3>University Gold Medal</h3><p>B.Tech. Mechanical Engineering, 2015 to 2019. Presented by the Governor of Uttar Pradesh, Smt. Anandiben Patel, for academic excellence.</p></div></article>
 </div></div></section>
+
+<style>
+.pa{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-bottom:30px}
+.pa::before{content:"";position:absolute;left:6.25%;right:6.25%;top:23px;height:3px;background:linear-gradient(90deg,var(--teal) var(--f,0%),var(--line) var(--f,0%))}
+.pa button{position:relative;display:grid;justify-items:center;align-content:start;gap:9px;padding:0 2px 6px;border:0;background:none;color:var(--ink);font:500 16px/1.25 "Anek Latin",sans-serif;cursor:pointer}
+.pa b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:var(--bg);font:550 19px Literata,Georgia,serif}
+.pa .done b{border-color:var(--teal)}.pa button:hover b{border-color:var(--rose)}
+.pa [aria-pressed=true] b{background:var(--teal);border-color:var(--teal);color:var(--bg)}.pa [aria-pressed=true]{font-weight:650;color:var(--teal)}
+.sd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,3.4vw,46px);align-items:center;min-height:270px}
+.sd canvas{display:block;width:100%;aspect-ratio:320/176;border-radius:12px;background:var(--tint);color:var(--teal);outline:0 solid var(--rose);touch-action:pan-y}
+#sx h3{font-size:clamp(23px,2.7vw,31px);margin-bottom:8px}#sx p{margin:0 0 10px;max-width:58ch}#sx .q{font:italic 400 19px/1.5 Literata,Georgia,serif;color:var(--soft)}#sx .g{color:var(--teal);font-weight:600}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
+.rg>div{background:var(--tint);border-radius:14px;padding:26px}
+.rg h3{font-size:24px}.rg dl{margin:14px 0 0}.rg dt{font-weight:650;margin-top:12px}.rg dd{margin:2px 0 0}
+@media(max-width:800px){.pa{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}.pa::before{display:none}.pa button{font-size:14px}.sd,.rg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="stages"><div class="w"><h2>How a medical device reaches patients</h2>
+<div class="pa" id="pa" role="group" aria-label="Choose a stage"></div>
+<div class="sd"><canvas id="sc2" data-a="4" aria-hidden="true"></canvas><div id="sx" aria-live="polite"></div></div>
+<div class="rg"><div><h3>India: CDSCO</h3><dl><dt>Rules</dt><dd>Medical Devices Rules, 2017</dd><dt>Risk classes</dt><dd>A low, B low to moderate, C moderate to high, D high</dd><dt>Who licenses manufacture</dt><dd>State authority for A and B. Central authority for C and D</dd><dt>Clinical investigation</dt><dd>Apply in Form MD-22. Permission comes in Form MD-23</dd></dl><div class="go"><a href="https://cdsco.gov.in/opencms/opencms/en/Medical-Device-Diagnostics/Medical-Device-Diagnostics/">CDSCO medical devices</a></div></div>
+<div><h3>United States: FDA</h3><dl><dt>Rules</dt><dd>21 CFR Part 820 (QMSR), which has used ISO 13485:2016 since 2 February 2026</dd><dt>Risk classes</dt><dd>I lowest, II moderate, III highest</dd><dt>Routes to market</dt><dd>510(k), De Novo or premarket approval (PMA). Many low-risk devices are exempt</dd><dt>Clinical study</dt><dd>Investigational Device Exemption (IDE)</dd></dl><div class="go"><a href="https://www.fda.gov/how-study-and-market-your-device">FDA: study and market a device</a></div></div></div>
+<p class="meta" style="margin-top:18px">A general guide, checked in December 2026. Rules change, so confirm each step with the regulator.</p></div></section>
 
 <style>
 .gal{display:flex;flex-wrap:wrap;gap:18px 14px}
@@ -248,7 +239,7 @@ dialog{border:0;padding:0;background:none;max-width:94vw;max-height:94vh}
 dialog::backdrop{background:#0b1514e6}
 #dlg{color:#fff;text-align:center}
 #dlg img{display:block;max-width:94vw;max-height:76vh;margin:auto;border-radius:10px}
-#dlg p{margin:12px 0 10px}#dlg.one [data-s]{display:none}#dlg.one img{min-width:min(900px,92vw);background:#fff}
+#dlg p{margin:12px 0 10px}#dlg.one [data-s]{display:none}#dlg.one:not(.sm) img{min-width:min(900px,92vw);background:#fff}#dlg.sm img{height:76vh;width:auto}
 #dlg button{min-height:44px;padding:0 20px;margin:0 3px;border:0;border-radius:22px;background:#fff;color:#1d2524;font:550 16px "Anek Latin",sans-serif;cursor:pointer}
 @media(max-width:560px){.gal figure{flex-basis:calc(var(--a)*170px)}}
 </style>
@@ -262,6 +253,38 @@ dialog::backdrop{background:#0b1514e6}
 <figure style="--a:1.784"><button type="button" aria-label="Enlarge: At IIT Kanpur"><img src="deepak-iit-kanpur.jpg" alt="Beside the red brick IIT Kanpur sign, lettered in Hindi" loading="lazy"></button><figcaption>At IIT Kanpur</figcaption></figure>
 <figure style="--a:1.000"><button type="button" aria-label="Enlarge: By the water, CSIR-CMERI"><img src="lakeside.jpg" alt="Standing beside a pond" loading="lazy"></button><figcaption>By the water, CSIR-CMERI</figcaption></figure>
 <figure style="--a:1.000"><button type="button" aria-label="Enlarge: CSIR-CMERI"><img src="campus.jpg" alt="Under a tree, adjusting sunglasses" loading="lazy"></button><figcaption>CSIR-CMERI</figcaption></figure>
+</div></div></section>
+
+<style>
+#sensor{background:var(--deep);color:#fff}
+#sensor h2{border:0;padding:0;margin-bottom:12px}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);margin-top:8px}
+.lab canvas,#sig{display:block;width:100%;color:var(--cell);outline:0 solid var(--hot);touch-action:pan-y}
+#robot,#skin{height:clamp(300px,31vw,390px);cursor:grab}#robot:active,#skin:active{cursor:grabbing}
+#sig{height:184px;margin-top:6px}
+#sensor{padding-block:44px}
+.mv{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.mv button{min-height:44px;padding:0 20px;border:1px solid #ffffff80;border-radius:22px;background:none;color:#fff;font:500 16px "Anek Latin",sans-serif;cursor:pointer}
+.mv button:not([aria-pressed=true]):hover{background:#ffffff26}.mv [aria-pressed=true]{background:#fff;color:var(--deep)}
+#sensor .n{margin:14px 0 0;color:#ffffffd0;font-size:16px}
+@media(max-width:800px){.lab{grid-template-columns:minmax(0,1fr)}#robot{height:360px}#skin{height:220px}}
+</style>
+<section id="sensor"><div class="w"><h2>Master’s work: electronic skin for soft robots</h2><p>For my M.Tech. I made a highly stretchable strain sensor. Here is how such a skin lets a soft robot feel itself move. Pull a hand or a foot: the patch stretches, and its signal changes. The large patch shows the limb that is moving most.</p>
+<div class="mv" id="mv" role="group" aria-label="Robot movement"><button type="button" data-v="wave">Wave</button><button type="button" data-v="walk">Walk</button><button type="button" data-v="reach">Reach</button><button type="button" data-v="rest">Rest</button></div>
+<div class="lab"><canvas id="robot" role="img" aria-label="A soft robot with segmented arms and legs. Electronic skin on each limb stretches as it moves"></canvas><canvas id="skin" role="img" aria-label="Enlarged electronic skin patch that stretches with the moving limb"></canvas></div>
+<canvas id="sig" role="img" aria-label="Four signal lines, one for each arm and leg, rising as the electronic skin stretches"></canvas>
+<p class="n">A simulation to show the idea, not measured data. ΔR/R₀ is the change in the sensor’s resistance.</p></div></section>
+
+<style>
+.mn{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.mn article{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
+.mn b{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--teal);color:var(--bg);font:550 25px Literata,Georgia,serif}
+.mn h3{font-size:24px}.mn p{margin:6px 0 0}.mn .r{color:var(--rose);font-weight:600;margin:0 0 2px}
+@media(max-width:800px){.mn{grid-template-columns:minmax(0,1fr)}.mn article{grid-template-columns:minmax(0,1fr);gap:14px}}
+</style>
+<section id="mentors"><div class="w"><h2>Mentors</h2><div class="mn">
+<article><b aria-hidden="true">JR</b><div><p class="r">PhD mentor</p><h3>Prof. J. Ramkumar</h3><p>Mechanical Engineering and Design, IIT Kanpur. He leads the IDEA Lab, where I do my PhD research.</p><div class="go"><a href="https://home.iitk.ac.in/~jrkumar/">Visit his page</a></div></div></article>
+<article><b aria-hidden="true">VM</b><div><p class="r">Industry mentor</p><h3>Veol Medical Technologies</h3><p>Navi Mumbai. The company works on devices for minimally invasive gynaecology, and is the industry partner for my Prime Minister’s Fellowship.</p></div></article>
 </div></div></section>
 <dialog id="dlg" aria-label="Enlarged photo"><img alt=""><p></p><button type="button" data-s="-1">Previous</button><button type="button" data-s="1">Next</button><button type="button">Close</button></dialog>
 </main>
@@ -324,7 +347,11 @@ const art=[
 '<path class="f" d="M70 104q0-46 60-46h70q54 0 54 34t-54 34h-24q-14 0-20 14t-24 14q-62 0-62-50z"/><path class="r" d="M96 14q14 20 0 26-14-6 0-26zM160 6q16 22 0 30-16-8 0-30zM226 14q14 20 0 26-14-6 0-26z"/><path d="M278 60v24M266 72h24M44 44v18M35 53h18"/>',
 '<path class="f" d="M22 24h196v132H22z"/><path d="M44 116q4-34 40-36l64-8q24-2 24 14t-24 18l-40 6q-14 2-20 14t-22 10-22-18z"/><circle cx="142" cy="88" r="8"/><path d="M44 48h52M44 60h34M44 140h120M44 135v10M164 135v10"/><path class="r" d="M196 118l66-84 18 14-66 84-24 10z"/><path class="r" d="M250 50l18 14"/><path d="M238 158h66"/>',
 '<path d="M20 156h136M34 156V22h108v134M34 40h108"/><path class="r" d="M76 40h28v18l-14 14-14-14z"/><path class="f" d="M62 144q0-34 28-34t28 34z"/><path d="M50 146h80"/><path class="f" d="M184 66h112v74H184z"/><path d="M216 84h30v30h-30zM224 84V74M238 84V74M224 114v10M238 114v10M216 92h-12M216 106h-12"/><circle class="q" cx="272" cy="92" r="7"/><path class="r" d="M118 128q34 4 40-14t26-10"/><path d="M262 118h20M184 156h112"/>',
-'<path d="M16 160h288"/><circle cx="74" cy="40" r="16"/><path class="f" d="M56 62q18-8 34 2l8 48h44v14H66q-10 0-12-12z"/><path d="M142 124v34M42 58l12 100M54 128h70v30M130 126q14 2 14 16v16h16"/><path class="r" d="M80 74q14 18 38 10"/><circle cx="246" cy="34" r="16"/><path class="f" d="M226 56q20-10 40 0l6 60h-8v42h-36v-42h-8z"/><path d="M230 70l-52 20M236 78l-50 20"/><path class="r" d="M118 78h52q12 0 12 14t-12 14h-52z"/><path class="r" d="M128 92h10l5-9 7 18 5-9h14"/><path d="M288 60v44M276 60h26v44h-26zM282 70h14M282 80h14"/>'];
+'<path d="M16 160h288"/><circle cx="74" cy="40" r="16"/><path class="f" d="M56 62q18-8 34 2l8 48h44v14H66q-10 0-12-12z"/><path d="M142 124v34M42 58l12 100M54 128h70v30M130 126q14 2 14 16v16h16"/><path class="r" d="M80 74q14 18 38 10"/><circle cx="246" cy="34" r="16"/><path class="f" d="M226 56q20-10 40 0l6 60h-8v42h-36v-42h-8z"/><path d="M230 70l-52 20M236 78l-50 20"/><path class="r" d="M118 78h52q12 0 12 14t-12 14h-52z"/><path class="r" d="M128 92h10l5-9 7 18 5-9h14"/><path d="M288 60v44M276 60h26v44h-26zM282 70h14M282 80h14"/>',
+'<path class="f" d="M92 14h136v148H92z"/><path d="M134 8h52v14h-52z"/><path d="M144 52h66M144 84h66M144 116h48M144 146h60"/><path class="r" d="M108 50l7 8 13-16M108 82l7 8 13-16M108 114l7 8 13-16"/><circle class="d" cx="118" cy="144" r="7"/><path d="M252 150l30-92 14 5-30 92-15 9z"/>',
+'<path class="f" d="M112 28a48 14 0 1 0 96 0a48 14 0 1 0 -96 0z"/><path d="M112 28v12a48 14 0 0 0 96 0V28"/><path class="f" d="M110 78a50 14 0 1 0 100 0a50 14 0 1 0 -100 0z"/><path class="r" d="M144 72h32v12h-32z"/><path class="f" d="M112 122v26a48 14 0 0 0 96 0v-26"/><path class="f" d="M112 122a48 14 0 1 0 96 0a48 14 0 1 0 -96 0z"/><path class="r" d="M160 56v6M160 94v12"/><path d="M222 30h46M222 78h46M222 134h46"/><circle cx="280" cy="30" r="10"/><circle cx="280" cy="78" r="10"/><circle cx="280" cy="134" r="10"/><path d="M26 124l44-62 14 10-44 62-18 8z"/><path class="r" d="M62 72l14 10"/>',
+'<path d="M40 162h128M54 162V14h100v148M54 40h100"/><path class="f" d="M84 40h40v18H84zM84 118h40v18H84z"/><path class="r" d="M92 58q12 30 0 60M116 58q-12 30 0 60"/><path d="M104 136v26M176 24v26m-6-7l6 7 6-7"/><path class="f" d="M194 34h110v92H194z"/><path d="M206 112h86M206 112V46"/><path class="r" d="M206 112q26-6 38-34t40-26"/><path d="M212 146h74M249 126v20"/>',
+'<path d="M16 156h288"/><path class="f" d="M30 156V82l38 26V82l38 26V82l38 26v48z"/><path d="M52 126h16v14H52zM88 126h16v14H88z"/><path class="r" d="M160 118h30m-9-8l9 8-9 8"/><path class="f" d="M206 100h52v56h-52z"/><path d="M206 116h52M232 100v16"/><path class="r" d="M282 128q26-62-24-94-46-24-92 4m2-16l-4 18 18 4"/>'];
 const dotCard=cv=>{
   const o=new OffscreenCanvas(640,352),x=o.getContext('2d',{willReadFrequently:true}),t=document.createElement('template');
   t.innerHTML='<svg>'+(cv.dataset.a?art[cv.dataset.a]:projects[cv.dataset.i].a)+'</svg>';
@@ -360,19 +387,24 @@ const show=k=>{
   $$('#cards canvas').forEach(dotCard)};
 $('#fil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=$$('#fil button').indexOf(b);show(cats[i]);$$('#fil button')[i].focus()});
 show('All');$$('.pp canvas,.rs canvas').forEach(dotCard);
-// Design principles: [name, text, guide]
-const rules=[
-['Golden proportion','The golden ratio, 1 : 1.618, helps balance the parts of a product so that it looks calm and clear. It guides judgement, while function and safety always come first. The portrait at the top of this page uses it.','Golden ratio, 1 : 1.618'],
-['Design for everyone','A product should suit people of different ages, sizes and abilities: fair, flexible, simple, easy to perceive, forgiving of mistakes, low in effort, and with enough space to reach and use.','The seven principles of universal design'],
-['Easy to use correctly','Busy clinicians and worried patients should not have to guess. Study the user, the task and the setting, then test until the right action is the obvious one.','IEC 62366-1, usability engineering'],
-['Safe by design','Find what could go wrong early. First remove the hazard, then protect against it, and only then rely on a warning.','ISO 14971, risk management'],
-['Safe on the body','Anything that touches skin or tissue needs materials chosen and evaluated for that contact and for how long it lasts.','ISO 10993-1, biological evaluation'],
-['Easy to clean','Smooth surfaces, few gaps and simple disassembly make a device easier to clean, disinfect or sterilise between patients.','ISO 17664-1, information for processing']];
-const rule=n=>{const p=rules[n],o=$('#pc'),c=o.cloneNode();c.dataset.a=n+3;o.replaceWith(c);dotCard(c);
-  $('#pd').innerHTML=`<h3>${p[0]}</h3><p>${p[1]}</p><p class="g">${p[2]}</p>`;
-  $('#pl').innerHTML=rules.map((q,i)=>`<button type="button" aria-pressed="${i===n}">${q[0]}</button>`).join('')};
-$('#pl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=[...$('#pl').children].indexOf(b);rule(n);$('#pl').children[n].focus()});
-rule(0);
+// Device stages: [short name, title, question, text, guide, drawing]
+const stage=[
+['Clinical need','Find the clinical need','What problem hurts patients or slows clinicians?','Watch procedures, talk to clinicians and patients, and study the devices they already use. End with one clear need statement.','Clinical visits, interviews, literature and patent search',4],
+['Requirements','Set requirements and plan for risk','What must the device do, and what could go wrong?','Turn needs into requirements that can be measured. Start the risk file now and classify the device early, because its class decides the route to approval.','ISO 14971, risk management',12],
+['Design','Design around the user','Can people use it correctly, every time?','Sketch, model and compare concepts. Test early versions with users, and shape the product to the hand, the body and the task.','IEC 62366-1, usability engineering',5],
+['Prototype','Develop and prototype','Does the idea work as a real object?','Build, test and improve in quick rounds. Choose materials, electronics and software, and record every design change.','ISO 13485, design and development controls',13],
+['Bench testing','Verify on the bench','Did we build the device right?','Check every requirement with tests: strength, fatigue, accuracy, electrical safety, contact with the body, cleaning and sterilisation.','IEC 60601-1, ISO 10993-1, ISO 17664-1',14],
+['Clinical study','Validate with patients','Did we build the right device?','Confirm that it is safe and useful in real care. A study starts only after ethics committee approval, with the regulator’s permission where required, and informed consent.','ISO 14155, clinical investigation',7],
+['Approval','Get regulatory approval','Is the evidence strong enough?','Submit the design, test, risk and clinical evidence to the regulator. The device class decides the form, the review and who gives the licence.','CDSCO in India, FDA in the United States',6],
+['In use','Manufacture and keep watching','Is it still safe in daily use?','Make every unit to the same quality. Collect complaints and problems, report serious events, and feed what is learned into the next version.','Post-market surveillance, ISO 13485',15]];
+const stg=n=>{const p=stage[n],o=$('#sc2'),c=o.cloneNode();c.dataset.a=p[5];o.replaceWith(c);dotCard(c);
+  $('#sx').innerHTML=`<h3>${p[1]}</h3><p class="q">${p[2]}</p><p>${p[3]}</p><p class="g">${p[4]}</p>`;
+  $('#pa').style.setProperty('--f',n/7*100+'%');
+  $('#pa').innerHTML=stage.map((q,i)=>`<button type="button" class="${i<n?'done':''}" aria-pressed="${i===n}"><b>${i+1}</b>${q[0]}</button>`).join('')};
+$('#pa').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=[...$('#pa').children].indexOf(b);stg(n);$('#pa').children[n].focus()});
+$('#pa').addEventListener('keydown',e=>{const n=[...$('#pa').children].indexOf(document.activeElement),m=n+(e.key==='ArrowRight')-(e.key==='ArrowLeft');if(n>=0&&m!==n&&m>=0&&m<8){stg(m);$('#pa').children[m].focus()}});
+stg(0);
+
 // Open a project, step through the list
 const pj=$('#pj');
 const open=i=>{const p=projects[i=(i+projects.length)%projects.length];
@@ -387,7 +419,8 @@ $('#cards').addEventListener('pointerleave',()=>$$('#cards article').forEach(o=>
 // Gallery
 const dlg=$('#dlg'),figs=$$('.gal figure');let at0=0;
 const shot=n=>{at0=(n+figs.length)%figs.length;const i=figs[at0].querySelector('img'),o=dlg.querySelector('img');o.src=i.src;o.alt=i.alt;dlg.querySelector('p').textContent=figs[at0].querySelector('figcaption').textContent;if(!dlg.open)dlg.showModal()};
-$('.figb').addEventListener('click',()=>{const i=$('.figb img'),o=dlg.querySelector('img');o.src=i.src;o.alt=i.alt;dlg.querySelector('p').textContent='From the 2024 paper: making, testing and wearing the e-skin';dlg.classList.add('one');dlg.showModal()});
+const solo=(q,t)=>$(q).addEventListener('click',()=>{const i=$(q+' img'),o=dlg.querySelector('img');o.src=i.src;o.alt=i.alt;dlg.querySelector('p').textContent=t;dlg.classList.add('one');dlg.classList.toggle('sm',q!=='.figb');dlg.showModal()});
+solo('.figb','From the 2024 paper: making, testing and wearing the e-skin');solo('#medal .im','University Gold Medal, B.Tech. Mechanical Engineering');
 dlg.addEventListener('close',()=>dlg.classList.remove('one'));
 figs.forEach((f,n)=>f.querySelector('button').addEventListener('click',()=>shot(n)));
 dlg.addEventListener('click',e=>{const d=e.target.dataset.s;if(d)shot(at0+ +d);else if(e.target===dlg||e.target.tagName==='BUTTON')dlg.close()});
@@ -499,7 +532,7 @@ const size=()=>{const k=Math.min(devicePixelRatio||1,2);[R,RW,RH]=fit(rc);[K,KW,
 const ro=new ResizeObserver(size);ro.observe(rc);ro.observe(kc);ro.observe(sc);set('wave');
 const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen){last=performance.now();go()}});io.observe($('#sensor'))}
 // Background sketches draw themselves, hold, then fade as the page scrolls
-{const sh=$$('#bg svg'),dense=$$('#papers,#research,#principles');let f=0,was=-1;
+{const sh=$$('#bg svg'),dense=$$('#papers,#research,#stages,#mentors');let f=0,was=-1;
 const ink=()=>{f=0;const v=scrollY/(innerHeight*1.25)+.35,n=Math.floor(v),q=v-n,i=n%sh.length,o=Math.max(0,Math.min(1,(1-q)/.22)),d=still||n===0?0:1-Math.min(1,q/.42);
   if(i!==was){if(was>=0)sh[was].style.visibility='hidden';sh[i].style.visibility='visible';was=i}
   const mid=innerHeight/2,busy=dense.some(e=>{const b=e.getBoundingClientRect();return b.top<mid&&b.bottom>mid});sh[i].style.opacity=(o*(busy?.5:1)).toFixed(3);sh[i].style.setProperty('--o',(d*1.002).toFixed(3))};
