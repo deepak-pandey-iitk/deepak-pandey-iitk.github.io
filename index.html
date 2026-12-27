@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deepak Pandey | Medical devices and robotics</title>
-<meta name="claude:search" content="Personal academic website of Deepak Pandey, PhD researcher in medical devices, medical product design and medical robotics at IIT Kanpur. A 3D dotted device follows the visitor down the page, changing shape with each part of the story and turning when dragged. Also a stretchable sensor to pull, project cards that open,  publications, awards and photo gallery on warm paper with deep teal.">
+<meta name="claude:search" content="Personal academic website of Deepak Pandey, PhD researcher in medical devices, medical product design and medical robotics at IIT Kanpur. A 3D dotted device follows the visitor down the page, changing shape with each part of the story and turning when dragged. Visitors can choose among six colours and larger text. Also a stretchable sensor to pull, project cards that open,  publications, awards and photo gallery on warm paper with deep teal.">
 <meta name="description" content="Deepak Pandey, ANRF-CII Prime Minister’s Fellow for Doctoral Research and PhD researcher at IIT Kanpur, working on medical devices, medical product design and medical robotics.">
 <meta property="og:title" content="Deepak Pandey, medical devices and robotics, IIT Kanpur">
 <meta property="og:description" content="ANRF-CII Prime Minister’s Fellow. Medical devices, medical product design and medical robotics. Projects, papers, patents and contact.">
@@ -13,7 +13,12 @@
 <style>
 @font-face{font-family:Literata;src:url(literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:"Anek Latin";src:url(anek-latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#f7f5f0,#14201f);--card:light-dark(#fff,#1b2a29);--ink:light-dark(#1d2524,#eef1ec);--soft:light-dark(#566260,#b0bcb8);--line:light-dark(#dfdcd3,#33433f);--teal:light-dark(#0e5257,#8accc8);--tint:light-dark(#e4edeb,#213735);--rose:light-dark(#c9604f,#ec9484)}
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f0,#14201f);--card:light-dark(#fff,color-mix(in srgb,var(--bg),#fff 6%));--ink:light-dark(#1d2524,#eef1ec);--soft:light-dark(#566260,#b0bcb8);--line:color-mix(in srgb,var(--bg),var(--ink) 15%);--deep:#0e4a4f;--cell:rgb(92,164,163);--hot:rgb(255,178,160);--teal:light-dark(#0e5257,#8accc8);--tint:light-dark(#e4edeb,#213735);--rose:light-dark(#c9604f,#ec9484)}
+:root[data-color=ocean]{--bg:light-dark(#f4f7fb,#111824);--teal:light-dark(#1f4e9c,#a3c1f7);--tint:light-dark(#e2eaf6,#1f2c44);--rose:light-dark(#c85a22,#f2a47c);--deep:#173a76;--cell:rgb(104,146,214);--hot:rgb(255,190,140)}
+:root[data-color=plum]{--bg:light-dark(#faf5f8,#1d141c);--teal:light-dark(#702c61,#e6add9);--tint:light-dark(#f2e5ee,#38243a);--rose:light-dark(#a8690f,#e8b963);--deep:#501f46;--cell:rgb(184,124,172);--hot:rgb(255,214,130)}
+:root[data-color=brick]{--bg:light-dark(#fbf6f3,#1e1513);--teal:light-dark(#9a3b2c,#f3a897);--tint:light-dark(#f6e4de,#3b2520);--rose:light-dark(#1b6a70,#82cbc8);--deep:#762b1f;--cell:rgb(212,132,116);--hot:rgb(160,232,226)}
+:root[data-color=forest]{--bg:light-dark(#f5f7f1,#141c16);--teal:light-dark(#2c5c38,#a6d6ad);--tint:light-dark(#e3eee1,#23362a);--rose:light-dark(#b6522a,#f0a27f);--deep:#21482b;--cell:rgb(118,172,128);--hot:rgb(255,190,150)}
+:root[data-color=mono]{--bg:light-dark(#fff,#141414);--teal:light-dark(#262626,#ececec);--tint:light-dark(#eeeeee,#2b2b2b);--rose:light-dark(#c2342b,#ff9186);--deep:#222;--cell:rgb(150,150,150);--hot:rgb(255,130,118)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -27,6 +32,8 @@ p{margin:0 0 1em}
 a{color:var(--teal);text-underline-offset:.2em}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .meta{color:var(--soft);font-size:16px;margin:2px 0 8px}
+.ic{width:18px;height:18px;flex:none;fill:currentColor}
+main :is(p,h1,h2,h3,time,.links),footer :is(p,h2,address){zoom:var(--z,1)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -35,6 +42,16 @@ a{color:var(--teal);text-underline-offset:.2em}
 <style>
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 header .w{display:flex;align-items:center;gap:20px;min-height:64px}
+#opt{position:absolute;right:clamp(10px,4vw,32px);top:calc(100% + 8px);width:290px;max-width:calc(100vw - 20px);padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px #0003}
+#opt[hidden]{display:none}#opt p{margin:0 0 8px;font-weight:600}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.sw button{display:grid;justify-items:center;gap:5px;padding:8px 4px 6px;border:2px solid transparent;border-radius:10px;background:none;color:var(--ink);font:500 15px "Anek Latin",sans-serif;cursor:pointer}
+.sw i{width:34px;height:34px;border-radius:50%;border:1px solid #8886}
+.sw button:hover{background:var(--tint)}.sw [aria-pressed=true]{border-color:var(--teal)}
+.sz{display:flex;gap:6px;margin-bottom:12px}.sz button{flex:1;min-height:44px;padding:0;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:500 15px "Anek Latin",sans-serif;cursor:pointer}
+.sz [aria-pressed=true]{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+#opt label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}#opt input{width:20px;height:20px;margin:0;accent-color:var(--teal)}
+.hb{display:grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}.hb:hover{background:var(--tint)}.hb .ic{width:20px;height:20px}@media(min-width:801px){header .hb+#theme{margin-left:-16px}}
 #theme{display:grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}#theme:hover{background:var(--tint)}#theme svg{width:20px}
 #bar{position:absolute;left:0;bottom:-2px;height:3px;width:100%;background:var(--rose);transform:scaleX(0);transform-origin:0 0}
 .brand{font:550 18px Literata,Georgia,serif;color:var(--ink);text-decoration:none;white-space:nowrap;margin-right:auto}
@@ -45,7 +62,8 @@ nav a.on{background:var(--teal);color:var(--bg)}
 @media(max-width:800px){header .w{flex-wrap:wrap;gap:0}nav{order:3;width:100%;margin-inline:-10px}html{scroll-padding-top:110px}}
 </style>
 <header><div class="w"><a class="brand" href="#top">deepak_pandey</a>
-<nav aria-label="Main"><a href="#about">About</a><a href="#journey">Journey</a><a href="#sensor">Sensor</a><a href="#projects">Projects</a><a href="#papers">Papers</a><a href="#awards">Awards</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav><button id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button><i id="bar"></i></div></header>
+<nav aria-label="Main"><a href="#about">About</a><a href="#journey">Journey</a><a href="#sensor">Sensor</a><a href="#projects">Projects</a><a href="#papers">Papers</a><a href="#awards">Awards</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav><button id="look" class="hb" type="button" aria-label="Colours and reading options" aria-expanded="false" aria-controls="opt"><svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><path d="M512 256c0 .9 0 1.8 0 2.7c-.4 36.5-33.6 61.3-70.1 61.3L344 320c-26.5 0-48 21.5-48 48c0 3.4 .4 6.7 1 9.9c2.1 10.2 6.5 20 10.8 29.9c6.1 13.8 12.1 27.5 12.1 42c0 31.8-21.6 60.7-53.4 62c-3.5 .1-7 .2-10.6 .2C114.6 512 0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM128 288a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm0-96a32 32 0 1 0 0-64 32 32 0 1 0 0 64zM288 96a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm96 96a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"/></svg></button><button id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button><i id="bar"></i>
+<div id="opt" hidden><p>Colour</p><div class="sw" role="group" aria-label="Colour"></div><p>Text size</p><div class="sz" role="group" aria-label="Text size"><button type="button" data-z="1">Normal</button><button type="button" data-z="1.15">Large</button><button type="button" data-z="1.3">Largest</button></div><label><input type="checkbox" id="calm"> Reduce movement</label></div></div></header>
 
 <style>
 .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:0 48px}
@@ -63,7 +81,8 @@ h1{font-size:clamp(44px,6.2vw,80px);line-height:1;font-weight:500;margin:0 0 .28
 .fel{font-size:clamp(19px,2vw,23px);line-height:1.3;font-weight:600;color:var(--teal);margin-bottom:10px;text-wrap:balance}
 .role{font-size:clamp(18px,1.9vw,21px);line-height:1.45;max-width:30em;margin-bottom:22px}
 .links{display:flex;flex-wrap:wrap;gap:8px}
-.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:500}
+
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:500}
 .links a:hover{background:var(--teal);border-color:var(--teal);color:var(--bg)}
 .hint{margin:22px 0 0;color:var(--soft);font-size:16px}
 .story p{font:400 18px/1.7 Literata,Georgia,serif;max-width:36em}
@@ -74,6 +93,7 @@ h1{font-size:clamp(44px,6.2vw,80px);line-height:1;font-weight:500;margin:0 0 .28
 .step .d{font-size:18px;max-width:34em;margin:0}
 @media(max-width:800px){.stage{display:block}.view{height:auto;top:102px;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:-18px}#dots{height:36vh}.pp0{position:absolute;right:8px;bottom:4px}.step,.step:first-child{min-height:56vh;padding-block:34px}.step img,.step img.logo{width:88px;height:88px}}
 </style>
+<main id="top">
 <div class="w stage">
 <div class="view"><canvas id="dots" role="img" aria-label="A medical device drawn in 3D dots. Drag to turn it, move over it to scatter it, click for another"></canvas><button class="pp0" id="dev" type="button"></button></div>
 <div class="steps">
@@ -81,7 +101,7 @@ h1{font-size:clamp(44px,6.2vw,80px);line-height:1;font-weight:500;margin:0 0 .28
 <h1>Deepak Pandey</h1>
 <p class="fel">ANRF-CII Prime Minister’s Fellow for Doctoral Research</p>
 <p class="role">PhD researcher in design at IIT Kanpur, working on medical devices, medical products and medical robotics.</p>
-<div class="links"><a href="mailto:deepaka24@iitk.ac.in">Email</a><a href="https://scholar.google.com/citations?user=cfPjW40AAAAJ">Google Scholar</a><a href="https://www.linkedin.com/in/deepak-pandey-817474114/">LinkedIn</a><a href="https://github.com/deepak-pandey-iitk">GitHub</a></div>
+<div class="links"><a href="mailto:deepaka24@iitk.ac.in"><svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>Email</a><a href="https://scholar.google.com/citations?user=cfPjW40AAAAJ"><svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><path d="M390.9 298.5c0 0 0 .1 .1 .1c9.2 19.4 14.4 41.1 14.4 64C405.3 445.1 338.5 512 256 512s-149.3-66.9-149.3-149.3c0-22.9 5.2-44.6 14.4-64h0c1.7-3.6 3.6-7.2 5.6-10.7c4.4-7.6 9.4-14.7 15-21.3c27.4-32.6 68.5-53.3 114.4-53.3c33.6 0 64.6 11.1 89.6 29.9c9.1 6.9 17.4 14.7 24.8 23.5c5.6 6.6 10.6 13.8 15 21.3c2 3.4 3.8 7 5.5 10.5zm26.4-18.8c-30.1-58.4-91-98.4-161.3-98.4s-131.2 40-161.3 98.4L0 202.7 256 0 512 202.7l-94.7 77.1z"/></svg>Google Scholar</a><a href="https://www.linkedin.com/in/deepak-pandey-817474114/"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>LinkedIn</a><a href="https://github.com/deepak-pandey-iitk"><svg class="ic" viewBox="0 0 496 512" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>GitHub</a></div>
 <p class="hint">Drag the device to turn it. Click it for another one.</p></div></div>
 <div class="step story" id="about" data-m="Prosthetic hand"><p>Medical tools should be as flexible and adaptable as the human body itself. I design devices, products and robots that work close to people, with more precision and more safety.</p><p>My path runs from mechanical engineering, through mechatronics, to design. My projects now include teleoperated oral scaling, a device for slicing biological specimens, and soft sensors that attach directly to soft robots.</p></div>
 <div class="step" id="journey" data-m="Medal"><p class="when">2019</p><h2>B.Tech. in Mechanical Engineering</h2><p class="meta">Acharya Narendra Deva University of Agriculture and Technology, Ayodhya. CGPA 8.13/10</p><p class="d">University Gold Medal. For my thesis I built a model firefighting humanoid robot, with its electronics made from scratch.</p></div>
@@ -90,13 +110,13 @@ h1{font-size:clamp(44px,6.2vw,80px);line-height:1;font-weight:500;margin:0 0 .28
 </div></div>
 
 <style>
-#sensor{background:#0e4a4f;color:#fff}
+#sensor{background:var(--deep);color:#fff}
 #sensor h2{border:0;padding:0;margin-bottom:12px}
-#skin{display:block;width:100%;height:clamp(300px,42vw,500px);touch-action:pan-y;cursor:grab}
+#skin{display:block;width:100%;height:clamp(300px,42vw,500px);touch-action:pan-y;cursor:grab;color:var(--cell);outline:0 solid var(--hot)}
 #skin:active{cursor:grabbing}
 #sensor label{display:flex;align-items:center;gap:16px;font-weight:600;max-width:640px;margin:6px auto 0}
-#sensor input{flex:1;height:44px;margin:0;accent-color:#f3a192}
-#sensor .n{text-align:center;margin:8px 0 0;color:#cfe3e1;font-size:16px}
+#sensor input{flex:1;height:44px;margin:0;accent-color:var(--hot)}
+#sensor .n{text-align:center;margin:8px 0 0;color:#ffffffd0;font-size:16px}
 .tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .tech h3{margin-bottom:6px}.tech p{margin:0;color:var(--soft)}
 @media(max-width:760px){.tech{grid-template-columns:minmax(0,1fr)}}
@@ -186,24 +206,26 @@ dialog img{display:block;max-width:94vw;max-height:82vh;border-radius:10px}
 </main>
 
 <style>
-footer{background:#0e4a4f;color:#fff;padding-block:clamp(44px,6vw,72px) 28px;margin-top:24px}
-footer a{color:#fff}footer .cp{color:#fff;border-color:#ffffff80;vertical-align:middle;margin:4px 0 4px 8px}footer .cp:hover{background:#fff;color:#0e4a4f}
+footer{background:var(--deep);color:#fff;padding-block:clamp(44px,6vw,72px) 28px;margin-top:24px}
+footer a{color:#fff}footer .cp{color:#fff;border-color:#ffffff80;vertical-align:middle;margin:4px 0 4px 8px}footer .cp:hover{background:#fff;color:var(--deep)}
 footer h2{border:0;padding:0;margin-bottom:12px}
 footer .g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 48px}
 footer .m{font:500 clamp(18px,2.6vw,25px)/1.7 Literata,Georgia,serif;overflow-wrap:anywhere;margin:0}
 address{font-style:normal}
-footer .e{margin:40px 0 0;padding-top:16px;border-top:1px solid #ffffff50}
+footer .e{display:flex;flex-wrap:wrap;gap:4px 26px;margin:40px 0 0;padding-top:16px;border-top:1px solid #ffffff50}
+footer .e a,footer .e button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0;border:0;background:none;color:#fff;font:500 16px "Anek Latin",sans-serif;text-decoration:none;cursor:pointer}footer .e :is(a,button):hover{text-decoration:underline}footer .e [hidden]{display:none}
 @media(max-width:680px){footer .g{grid-template-columns:minmax(0,1fr)}}
 </style>
 <footer id="contact"><div class="w"><div class="g"><div><h2>Contact</h2>
 <p>Write to me about research collaboration, a clinical problem that needs a better tool, or a speaking invitation.</p>
 <p class="m"><a href="mailto:deepaka24@iitk.ac.in">deepaka24@iitk.ac.in</a> <button class="cp" type="button" data-c="deepaka24@iitk.ac.in" aria-label="Copy IIT Kanpur email">Copy</button><br><a href="mailto:deepakpandey8785@gmail.com">deepakpandey8785@gmail.com</a> <button class="cp" type="button" data-c="deepakpandey8785@gmail.com" aria-label="Copy Gmail address">Copy</button></p></div>
 <address>IDEA Lab, Department of Design<br>Indian Institute of Technology Kanpur<br>Kanpur 208016, Uttar Pradesh, India<br><a href="https://www.google.com/maps?q=26.516355,80.231699">Open in Google Maps</a></address></div>
-<p class="e"><a href="#top">Back to top</a></p></div></footer>
+<div class="e"><a href="https://scholar.google.com/citations?user=cfPjW40AAAAJ"><svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><path d="M390.9 298.5c0 0 0 .1 .1 .1c9.2 19.4 14.4 41.1 14.4 64C405.3 445.1 338.5 512 256 512s-149.3-66.9-149.3-149.3c0-22.9 5.2-44.6 14.4-64h0c1.7-3.6 3.6-7.2 5.6-10.7c4.4-7.6 9.4-14.7 15-21.3c27.4-32.6 68.5-53.3 114.4-53.3c33.6 0 64.6 11.1 89.6 29.9c9.1 6.9 17.4 14.7 24.8 23.5c5.6 6.6 10.6 13.8 15 21.3c2 3.4 3.8 7 5.5 10.5zm26.4-18.8c-30.1-58.4-91-98.4-161.3-98.4s-131.2 40-161.3 98.4L0 202.7 256 0 512 202.7l-94.7 77.1z"/></svg>Google Scholar</a><a href="https://www.linkedin.com/in/deepak-pandey-817474114/"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>LinkedIn</a><a href="https://github.com/deepak-pandey-iitk"><svg class="ic" viewBox="0 0 496 512" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>GitHub</a><button type="button" id="share"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true"><path d="M352 224c53 0 96-43 96-96s-43-96-96-96s-96 43-96 96c0 4 .2 8 .7 11.9l-94.1 47C145.4 170.2 121.9 160 96 160c-53 0-96 43-96 96s43 96 96 96c25.9 0 49.4-10.2 66.6-26.9l94.1 47c-.5 3.9-.7 7.8-.7 11.9c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-25.9 0-49.4 10.2-66.6 26.9l-94.1-47c.5-3.9 .7-7.8 .7-11.9s-.2-8-.7-11.9l94.1-47C302.6 213.8 326.1 224 352 224z"/></svg><span>Share this page</span></button><button type="button" id="save"><svg class="ic" viewBox="0 0 576 512" aria-hidden="true"><path d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l448 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zm80 256l64 0c44.2 0 80 35.8 80 80c0 8.8-7.2 16-16 16L80 384c-8.8 0-16-7.2-16-16c0-44.2 35.8-80 80-80zm-32-96a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zm256-32l128 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-128 0c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64l128 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-128 0c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64l128 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-128 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg>Save my contact</button><a href="#top">Back to top</a></div></div></footer>
 
 <script>
 {
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const keep={get:k=>{try{return localStorage.getItem(k)}catch{}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches||keep.get('calm')==='1';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const hat='<path class="f" d="M95 118a65 58 0 0 1 130 0z"/><path d="M78 118h164M146 62q14-8 28 0v34h-28z"/>';
 // Projects: add one by copying a block. k = category, t = title, d = description, by = inventors, no = number and date, a = drawing
@@ -248,7 +270,7 @@ const dotCard=cv=>{
     if(px[q+3]>150)D.push([i/640,j/352,1.25,px[q]>120?1:0,Math.random()*6.3,.4+Math.random(),0]);
     else if(px[q+3]>20&&row%3===0&&i%3===0)D.push([i/640,j/352,.8,0,Math.random()*6.3,.4+Math.random(),0])}
   let mx=-999,my=-999,raf=0,c,W,H;
-  const draw=()=>{raf=0;let busy=false;const T=tones(cv),R=W*.17;c.clearRect(0,0,W,H);
+  const draw=()=>{raf=0;if(!c)return;let busy=false;const T=tones(cv),R=W*.17;c.clearRect(0,0,W,H);
     for(let k=0;k<2;k++){c.fillStyle=T[k];for(const p of D){if(p[3]!==k)continue;
       const X=p[0]*W,Y=p[1]*H,g=Math.max(0,1-Math.hypot(X-mx,Y-my)/R),goal=g>0?Math.min(1,g*1.8):0,v=(goal-p[6])*(goal>p[6]?.25:.07);
       p[6]=still?goal:p[6]+v;if(Math.abs(goal-p[6])>.01)busy=true;
@@ -291,6 +313,22 @@ const mark=()=>{let n=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<in
   links.forEach((a,i)=>{const on=i===n;if(on&&!a.classList.contains('on')){const v=a.parentNode;v.scrollTo({left:a.offsetLeft-v.offsetLeft-60})}a.classList.toggle('on',on)})};
 const bar=$('#bar'),prog=()=>bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
 addEventListener('scroll',()=>{mark();prog()},{passive:true});mark();prog();
+const opt=$('#opt'),look=$('#look'),cols=[['teal','Teal','#0e5257','#c9604f'],['ocean','Ocean','#1f4e9c','#c85a22'],['plum','Plum','#702c61','#e0a53a'],['brick','Brick','#9a3b2c','#1b6a70'],['forest','Forest','#2c5c38','#b6522a'],['mono','Mono','#262626','#c2342b']];
+$('.sw').innerHTML=cols.map(c=>`<button type="button" data-k="${c[0]}"><i style="background:linear-gradient(120deg,${c[2]} 62%,${c[3]} 62%)"></i>${c[1]}</button>`).join('');
+let col=keep.get('color')||'teal',siz=keep.get('size')||'1';if(!cols.some(c=>c[0]===col))col='teal';
+const paint=()=>{const h=document.documentElement;if(col==='teal')delete h.dataset.color;else h.dataset.color=col;h.style.setProperty('--z',siz);$$('.sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===col));$$('.sz button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===siz));dispatchEvent(new Event('theme'))};
+const menuOpen=v=>{opt.hidden=!v;look.setAttribute('aria-expanded',v)};
+look.addEventListener('click',()=>menuOpen(opt.hidden));
+document.addEventListener('pointerdown',e=>{if(!opt.hidden&&!e.target.closest('#opt,#look'))menuOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!opt.hidden){menuOpen(false);look.focus()}});
+opt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){col=b.dataset.k;keep.set('color',col)}else{siz=b.dataset.z;keep.set('size',siz)}paint()});
+$('#calm').checked=still;$('#calm').addEventListener('change',e=>{keep.set('calm',e.target.checked?'1':'0');location.reload()});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)$('#calm').disabled=true;
+const site='https://deepak-pandey-iitk.github.io/';
+$('#share').addEventListener('click',async()=>{const t=$('#share span');try{if(navigator.share)await navigator.share({title:'Deepak Pandey',url:site});else{await navigator.clipboard.writeText(site);t.textContent='Link copied'}}catch(e){if(e.name!=='AbortError')t.textContent='deepak-pandey-iitk.github.io'}setTimeout(()=>t.textContent='Share this page',2500)});
+$('#save').hidden=!/github\.io$|^$/.test(location.hostname);
+$('#save').addEventListener('click',()=>{const v=['BEGIN:VCARD','VERSION:3.0','N:Pandey;Deepak;;;','FN:Deepak Pandey','ORG:IIT Kanpur;Department of Design;IDEA Lab','TITLE:PhD researcher','EMAIL;TYPE=WORK:deepaka24@iitk.ac.in','EMAIL:deepakpandey8785@gmail.com','URL:'+site,'END:VCARD'].join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download='Deepak Pandey.vcf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
+paint();
 const root=document.documentElement;try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch{}
 $('#theme').addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch{}dispatchEvent(new Event('theme'))});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-c]');if(!b)return;const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch{b.textContent='Copy failed'}setTimeout(()=>b.textContent=b.dataset.c.includes('(')?'Copy citation':'Copy',1600)});
@@ -300,17 +338,17 @@ const pt=(u,v)=>{const pw=W*(.5+.38*s),ph=H*.6*(1-.36*s*Math.sin(Math.PI*u)),f=M
 const step=()=>{raf=0;const goal=sl.value/100;
   if(still){s=goal;if(!drag)dx=dy=0}else{vs=(vs+(goal-s)*.09)*.8;s+=vs;if(!drag){vx=(vx-dx*.16)*.86;vy=(vy-dy*.16)*.86;dx+=vx;dy+=vy}}
   tr.push(Math.min(1,s*.75+Math.hypot(dx,dy)/W*1.5));tr.shift();c.clearRect(0,0,W,H);
-  const P=[];for(let j=0;j<=NY;j++){P.push([]);for(let i=0;i<=NX;i++)P[j].push(pt(i/NX,j/NY))}
-  for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const q=[P[j][i],P[j][i+1],P[j+1][i+1],P[j+1][i]],[a,b,d,e]=q,t=Math.max(0,Math.min(1,(Math.max(Math.hypot(b[0]-a[0],b[1]-a[1])/(W*.5/NX),Math.hypot(e[0]-a[0],e[1]-a[1])/(H*.6/NY))-1)/1.1)),m=(p,q)=>p+(q-p)*t|0;
-    c.fillStyle=`rgb(${m(92,255)},${m(164,178)},${m(163,160)})`;const X=(a[0]+b[0]+d[0]+e[0])/4,Y=(a[1]+b[1]+d[1]+e[1])/4;c.beginPath();q.forEach((p,n)=>c[n?'lineTo':'moveTo'](p[0]+(X-p[0])*.2,p[1]+(Y-p[1])*.2));c.fill()}
+  const[cold,warm]=tones(cv).map(t=>t.match(/[\d.]+/g).map(Number)),P=[];for(let j=0;j<=NY;j++){P.push([]);for(let i=0;i<=NX;i++)P[j].push(pt(i/NX,j/NY))}
+  for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const q=[P[j][i],P[j][i+1],P[j+1][i+1],P[j+1][i]],[a,b,d,e]=q,t=Math.max(0,Math.min(1,(Math.max(Math.hypot(b[0]-a[0],b[1]-a[1])/(W*.5/NX),Math.hypot(e[0]-a[0],e[1]-a[1])/(H*.6/NY))-1)/1.1)),m=k=>cold[k]+(warm[k]-cold[k])*t|0;
+    c.fillStyle=`rgb(${m(0)},${m(1)},${m(2)})`;const X=(a[0]+b[0]+d[0]+e[0])/4,Y=(a[1]+b[1]+d[1]+e[1])/4;c.beginPath();q.forEach((p,n)=>c[n?'lineTo':'moveTo'](p[0]+(X-p[0])*.2,p[1]+(Y-p[1])*.2));c.fill()}
   const L=pt(0,.5)[0],R=pt(1,.5)[0],top=H*.03,ch=H*.66,y=i=>H*.97-tr[i]*H*.2;c.fillStyle='#fff';c.fillRect(L-14,top,12,ch);c.fillRect(R+2,top,12,ch);
-  c.strokeStyle='#f3a192';c.lineWidth=3;c.lineJoin='round';c.beginPath();tr.forEach((_,i)=>c.lineTo(8+(W-22)*i/219,y(i)));c.stroke();c.fillStyle='#fff';c.beginPath();c.arc(W-14,y(219),6,0,7);c.fill();
+  c.strokeStyle=tones(cv)[1];c.lineWidth=3;c.lineJoin='round';c.beginPath();tr.forEach((_,i)=>c.lineTo(8+(W-22)*i/219,y(i)));c.stroke();c.fillStyle='#fff';c.beginPath();c.arc(W-14,y(219),6,0,7);c.fill();
   if(seen&&(drag||Math.max(...tr)-Math.min(...tr)>.004||Math.abs(goal-s)>.002))go()};
 const go=()=>{if(!raf&&W)raf=requestAnimationFrame(step)},at=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
 cv.addEventListener('pointerdown',e=>{const[x,y]=at(e);drag=[x,y];gx=Math.max(.12,Math.min(.88,(x-W/2)/(W*(.5+.38*s))+.5));gy=Math.max(0,Math.min(1,(y-H*.36)/(H*.6)+.5));dx=dy=vx=vy=0;cv.setPointerCapture(e.pointerId);go()});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=at(e),m=W*.15;dx=Math.max(-m,Math.min(m,x-drag[0]));dy=Math.max(-m*.6,Math.min(m*.6,y-drag[1]));go()});
 for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{drag=null;go()});
-sl.addEventListener('input',go);
+sl.addEventListener('input',go);addEventListener('theme',go);
 const ro=new ResizeObserver(()=>{[c,W,H]=fit(cv);go()});ro.observe(cv);
 let first=!still;const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(!seen)return;go();if(first){first=false;setTimeout(()=>{sl.value=85;go();setTimeout(()=>{sl.value=45;go()},1100)},500)}},{threshold:.5});io.observe(cv)}
 
@@ -359,7 +397,7 @@ const shown=7;let scene=null,turn=0,vt=0,grab=null,moved=0,spin=0,last=0,size=1,
 const fade=new Float32Array(N),ang=new Float32Array(N).map(()=>Math.random()*TAU),far=new Float32Array(N).map(()=>.3+Math.random());
 const menu=()=>{box.hidden=still;box.setAttribute('aria-label',auto?'Pause the animation':'Play the animation');box.innerHTML=`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${auto?'M3 2h4v12H3zM9 2h4v12H9z':'M4 2l10 6-10 6z'}"/></svg>`};
 const pick=k=>{from=get(cur);cur=k;to=get(k);m=still?1:0;t0=performance.now();menu();go()};
-const frame=now=>{raf=0;if(auto)spin+=Math.min(50,now-last);last=now;if(grab===null){turn+=vt;vt*=.94;if(Math.abs(vt)<.002)turn*=.985}const T=tones(cv),d=devices[cur],K=Math.min(W*.4,H*.42)*size,R=Math.min(W,H)*.23;
+const frame=now=>{raf=0;if(!c)return;if(auto)spin+=Math.min(50,now-last);last=now;if(grab===null){turn+=vt;vt*=.94;if(Math.abs(vt)<.002)turn*=.985}const T=tones(cv),d=devices[cur],K=Math.min(W*.4,H*.42)*size,R=Math.min(W,H)*.23;
   if(m<1)m=Math.min(1,m+.018);const e=m*m*(3-2*m);yaw+=(d[1]-yaw)*.05;tilt+=(d[2]-tilt)*.05;size+=((d[0]==='CT scanner'?.74:1)-size)*.05;if(still){yaw=d[1];tilt=d[2]}
   const Y=yaw+turn+Math.sin(spin/2600)*.42,cy=Math.cos(Y),sy=Math.sin(Y),ct=Math.cos(tilt),st=Math.sin(tilt),B=[[],[],[],[],[],[],[],[]];
   for(let i=0;i<N;i++){const a=i*7,g=n=>from[a+n]+(to[a+n]-from[a+n])*e,burst=Math.sin(Math.PI*e)*.22;

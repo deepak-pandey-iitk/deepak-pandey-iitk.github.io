@@ -186,3 +186,6 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+---- Icons ----
+Icons from Font Awesome Free 6, https://fontawesome.com, licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. LinkedIn, GitHub and Google Scholar logos belong to their owners.
