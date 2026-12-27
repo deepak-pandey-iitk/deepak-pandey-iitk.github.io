@@ -1,6 +1,6 @@
 # Deepak Pandey, personal website
 
-Live at https://deepakpandey8785-cpu.github.io
+Live at https://deepak-pandey-iitk.github.io
 
 One page, no build step. To update it:
 

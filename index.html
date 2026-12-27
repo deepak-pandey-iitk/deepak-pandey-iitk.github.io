@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deepak Pandey | Medical devices and robotics</title>
-<meta name="claude:search" content="Personal academic website of Deepak Pandey, PhD researcher in medical devices, medical product design and medical robotics at IIT Kanpur. 3D medical devices drawn in dots that scatter under the cursor, portrait and story, education timeline, research experience, filterable project cards, publications, awards and photo gallery on warm paper with deep teal.">
+<meta name="claude:search" content="Personal academic website of Deepak Pandey, PhD researcher in medical devices, medical product design and medical robotics at IIT Kanpur. A 3D dotted device follows the visitor down the page, changing shape with each part of the story and turning when dragged. Also a stretchable sensor to pull, project cards that open,  publications, awards and photo gallery on warm paper with deep teal.">
 <meta name="description" content="Deepak Pandey, ANRF-CII Prime Minister’s Fellow for Doctoral Research and PhD researcher at IIT Kanpur, working on medical devices, medical product design and medical robotics.">
 <meta property="og:title" content="Deepak Pandey, medical devices and robotics, IIT Kanpur">
 <meta property="og:description" content="ANRF-CII Prime Minister’s Fellow. Medical devices, medical product design and medical robotics. Projects, papers, patents and contact.">
 <meta property="og:type" content="website">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Deepak Pandey","jobTitle":"PhD researcher","award":["ANRF-CII Prime Minister’s Fellowship for Doctoral Research","University Gold Medal"],"affiliation":{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Kanpur"},"email":"mailto:deepaka24@iitk.ac.in","knowsAbout":["Medical devices","Medical product design","Medical robotics","Soft robotics","Electronic skin","Human-robot interaction"],"sameAs":["https://scholar.google.com/citations?user=cfPjW40AAAAJ","https://www.linkedin.com/in/deepak-pandey-817474114/","https://github.com/deepakpandey8785-cpu"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Deepak Pandey","jobTitle":"PhD researcher","award":["ANRF-CII Prime Minister’s Fellowship for Doctoral Research","University Gold Medal"],"affiliation":{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Kanpur"},"email":"mailto:deepaka24@iitk.ac.in","knowsAbout":["Medical devices","Medical product design","Medical robotics","Soft robotics","Electronic skin","Human-robot interaction"],"sameAs":["https://scholar.google.com/citations?user=cfPjW40AAAAJ","https://www.linkedin.com/in/deepak-pandey-817474114/","https://github.com/deepak-pandey-iitk"]}</script>
 <style>
 @font-face{font-family:Literata;src:url(literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:"Anek Latin";src:url(anek-latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
@@ -18,7 +18,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Anek Latin",system-ui,sans-serif;overflow-x:clip}
-.w{max-width:1020px;margin:auto;padding-inline:clamp(18px,4vw,32px)}
+.w{max-width:1200px;margin:auto;padding-inline:clamp(18px,4vw,32px)}
 section{padding-block:clamp(44px,6vw,72px)}
 h1,h2,h3,.story{font-family:Literata,Georgia,serif}
 h2{font-size:clamp(28px,3.6vw,38px);line-height:1.15;font-weight:500;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid var(--line)}
@@ -35,114 +35,121 @@ a{color:var(--teal);text-underline-offset:.2em}
 <style>
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 header .w{display:flex;align-items:center;gap:20px;min-height:64px}
+#theme{display:grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}#theme:hover{background:var(--tint)}#theme svg{width:20px}
+#bar{position:absolute;left:0;bottom:-2px;height:3px;width:100%;background:var(--rose);transform:scaleX(0);transform-origin:0 0}
 .brand{font:550 18px Literata,Georgia,serif;color:var(--ink);text-decoration:none;white-space:nowrap;margin-right:auto}
 nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:22px;color:var(--soft);text-decoration:none;font-size:16px}
 nav a:hover{color:var(--ink)}
 nav a.on{background:var(--teal);color:var(--bg)}
-@media(max-width:760px){header .w{flex-wrap:wrap;gap:0;padding-top:10px}nav{width:100%;margin-inline:-10px}html{scroll-padding-top:110px}}
+@media(max-width:800px){header .w{flex-wrap:wrap;gap:0}nav{order:3;width:100%;margin-inline:-10px}html{scroll-padding-top:110px}}
 </style>
 <header><div class="w"><a class="brand" href="#top">deepak_pandey</a>
-<nav aria-label="Main"><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#papers">Papers</a><a href="#awards">Awards</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav></div></header>
+<nav aria-label="Main"><a href="#about">About</a><a href="#journey">Journey</a><a href="#sensor">Sensor</a><a href="#projects">Projects</a><a href="#papers">Papers</a><a href="#awards">Awards</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav><button id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button><i id="bar"></i></div></header>
 
 <style>
-.hero{padding-block:clamp(28px,4vw,48px) clamp(20px,3vw,36px)}
-.hero .w{max-width:1200px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px 40px;align-items:center}
-.id img{display:block;width:120px;height:120px;border-radius:50%;border:4px solid var(--bg);outline:2px solid var(--teal);margin-bottom:22px}
-h1{font-size:clamp(42px,5.6vw,66px);line-height:1.05;font-weight:500;margin:0 0 .26em}
-.role{font-size:clamp(18px,1.9vw,21px);line-height:1.45;max-width:30em;margin-bottom:22px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:0 48px}
+.view{grid-column:2;grid-row:1;position:sticky;top:66px;height:calc(100vh - 66px);align-self:start;display:flex;flex-direction:column;justify-content:center}
+.steps{grid-column:1;grid-row:1}
+.step{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding-block:40px}
+.step:first-child{min-height:calc(100vh - 66px)}
+#dots{display:block;width:100%;height:min(78vh,640px);touch-action:pan-y;color:var(--teal);outline:0 solid var(--rose);cursor:grab}
+#dots:active{cursor:grabbing}
+.pp0{display:grid;place-items:center;width:44px;height:44px;margin:0 auto;padding:0;border:0;border-radius:50%;background:none;color:var(--soft);cursor:pointer}
+.pp0[hidden]{display:none}.pp0:hover{color:var(--teal);background:var(--tint)}.pp0 svg{width:16px;height:16px;fill:currentColor}
+.step img{display:block;width:112px;height:112px;border-radius:50%;border:4px solid var(--bg);outline:2px solid var(--teal);margin-bottom:22px}
+h1{font-size:clamp(44px,6.2vw,80px);line-height:1;font-weight:500;margin:0 0 .28em}
 .fel{font-size:clamp(19px,2vw,23px);line-height:1.3;font-weight:600;color:var(--teal);margin-bottom:10px;text-wrap:balance}
+.role{font-size:clamp(18px,1.9vw,21px);line-height:1.45;max-width:30em;margin-bottom:22px}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:500}
-.links a:hover{border-color:var(--teal);color:var(--teal)}
-#dots{display:block;width:100%;height:clamp(340px,43vw,540px);touch-action:pan-y;color:var(--teal);outline:0 solid var(--rose);cursor:pointer}
-.pp0{display:grid;place-items:center;width:44px;height:44px;margin:0 auto;padding:0;border:0;border-radius:50%;background:none;color:var(--soft);cursor:pointer}
-.pp0[hidden]{display:none}
-.pp0:hover{color:var(--teal);background:var(--tint)}
-.pp0 svg{width:16px;height:16px;fill:currentColor}
-@media(max-width:800px){.hero .w{grid-template-columns:minmax(0,1fr)}.id img{width:112px;height:112px}}
+.links a:hover{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.hint{margin:22px 0 0;color:var(--soft);font-size:16px}
+.story p{font:400 18px/1.7 Literata,Georgia,serif;max-width:36em}
+.story p:first-child{font-size:clamp(23px,2.6vw,31px);line-height:1.4}
+.when{font:500 clamp(30px,4vw,46px)/1.1 Literata,Georgia,serif;color:var(--rose);margin:0 0 14px}
+.step h2{border:0;padding:0;margin:0 0 6px;font-size:clamp(26px,3vw,36px)}
+.step .meta{font-size:18px;margin-bottom:14px}
+.step .d{font-size:18px;max-width:34em;margin:0}
+@media(max-width:800px){.stage{display:block}.view{height:auto;top:102px;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:-18px}#dots{height:36vh}.pp0{position:absolute;right:8px;bottom:4px}.step,.step:first-child{min-height:56vh;padding-block:34px}.step img{width:88px;height:88px}}
 </style>
-<main id="top">
-<div class="hero"><div class="w"><div class="id">
-<img src="portrait.jpg" width="120" height="120" alt="Portrait of Deepak Pandey outdoors, wearing sunglasses">
+<div class="w stage">
+<div class="view"><canvas id="dots" role="img" aria-label="A medical device drawn in 3D dots. Drag to turn it, move over it to scatter it, click for another"></canvas><button class="pp0" id="dev" type="button"></button></div>
+<div class="steps">
+<div class="step"><div><img src="portrait.jpg" width="112" height="112" alt="Portrait of Deepak Pandey outdoors, wearing sunglasses">
 <h1>Deepak Pandey</h1>
 <p class="fel">ANRF-CII Prime Minister’s Fellow for Doctoral Research</p>
 <p class="role">PhD researcher in design at IIT Kanpur, working on medical devices, medical products and medical robotics.</p>
-<div class="links"><a href="mailto:deepaka24@iitk.ac.in">Email</a><a href="https://scholar.google.com/citations?user=cfPjW40AAAAJ">Google Scholar</a><a href="https://www.linkedin.com/in/deepak-pandey-817474114/">LinkedIn</a><a href="https://github.com/deepakpandey8785-cpu">GitHub</a></div></div>
-<div><canvas id="dots" role="img" aria-label="A medical device drawn in dots, which scatter under the pointer and form again. Click for the next device"></canvas>
-<button class="pp0" id="dev" type="button"></button></div>
+<div class="links"><a href="mailto:deepaka24@iitk.ac.in">Email</a><a href="https://scholar.google.com/citations?user=cfPjW40AAAAJ">Google Scholar</a><a href="https://www.linkedin.com/in/deepak-pandey-817474114/">LinkedIn</a><a href="https://github.com/deepak-pandey-iitk">GitHub</a></div>
+<p class="hint">Drag the device to turn it. Click it for another one.</p></div></div>
+<div class="step story" id="about" data-m="Prosthetic hand"><p>Medical tools should be as flexible and adaptable as the human body itself. I design devices, products and robots that work close to people, with more precision and more safety.</p><p>My path runs from mechanical engineering, through mechatronics, to design. My projects now include teleoperated oral scaling, a device for slicing biological specimens, and soft sensors that attach directly to soft robots.</p></div>
+<div class="step" id="journey" data-m="Medal"><p class="when">2019</p><h2>B.Tech. in Mechanical Engineering</h2><p class="meta">Acharya Narendra Deva University of Agriculture and Technology, Ayodhya. CGPA 8.13/10</p><p class="d">University Gold Medal. For my thesis I built a model firefighting humanoid robot, with its electronics made from scratch.</p></div>
+<div class="step" data-m="Sensor"><p class="when">2022 to 2024</p><h2>M.Tech. in Mechatronics</h2><p class="meta">CSIR-Central Mechanical Engineering Research Institute, Durgapur (AcSIR). CGPA 8.9/10</p><p class="d">I developed and characterised a highly stretchable soft strain sensor (HS<sup>4</sup>) for wearable devices such as soft prosthetic hands. This electronic skin led to two journal papers and a patent application.</p><p class="d" style="margin-top:14px">I also completed a one-month SERB Accelerate Vigyan Vritika internship here, on the Internet of Things and artificial intelligence.</p></div>
+<div class="step" data-m="Ultrasound"><p class="when">2024 to 2028</p><h2>PhD, Department of Design</h2><p class="meta">Indian Institute of Technology Kanpur. Completion expected in 2028</p><p class="d">In the IDEA Lab with <a href="https://home.iitk.ac.in/~jrkumar/">Prof. J. Ramkumar</a>, I work with a design focus on medical devices, medical product design and medical robotics. The ANRF-CII Prime Minister’s Fellowship supports this research.</p></div>
 </div></div>
 
 <style>
-#about{padding-top:28px}
-.story{max-width:40em;font-size:18px;line-height:1.75}
-.story p:first-child{font-size:clamp(21px,2.6vw,25px);line-height:1.55}
-.story p:first-child::first-letter{float:left;font-size:3.1em;line-height:.8;padding:.07em .1em 0 0;color:var(--teal)}
-</style>
-<section id="about"><div class="w"><div class="story">
-<p>Medical tools should be as flexible and adaptable as the human body itself. I design devices, products and robots that work close to people, with more precision and more safety.</p>
-<p>My path runs from mechanical engineering, through mechatronics, to design. During my M.Tech. at CSIR-CMERI I developed a highly stretchable strain sensor for wearable devices. That work on electronic skin led to two journal papers and a patent application.</p>
-<p>I am now a PhD researcher in the Department of Design at IIT Kanpur, in the IDEA Lab with <a href="https://home.iitk.ac.in/~jrkumar/">Prof. J. Ramkumar</a>. I work with a design focus on medical devices, medical product design and medical robotics. My projects include teleoperated oral scaling, a device for slicing biological specimens, and soft sensors that attach directly to soft robots.</p>
-</div></div></section>
-
-<style>
-.tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 24px;padding-bottom:34px;position:relative}
-.tl li:last-child{padding-bottom:0}
-.tl li:not(:last-child)::before{content:"";position:absolute;left:31px;top:64px;bottom:0;width:2px;background:var(--line)}
-.tl b{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--tint);color:var(--teal);font-size:15px;font-weight:650;font-stretch:85%}
-.tl p{max-width:62ch}.tl p:last-child{margin:0}
-@media(max-width:520px){.tl li{grid-template-columns:52px minmax(0,1fr);gap:0 16px}.tl b{width:52px;height:52px;font-size:13px}.tl li:not(:last-child)::before{left:25px;top:52px}}
-</style>
-<section id="education"><div class="w"><h2>Education</h2><ol class="tl">
-<li><b>IITK</b><div><h3>Indian Institute of Technology Kanpur</h3><p class="meta">PhD, Department of Design. July 2024 to 2028 (expected)</p><p>Supervised by Prof. J. Ramkumar, IDEA Lab. Supported by the ANRF-CII Prime Minister’s Fellowship for Doctoral Research.</p></div></li>
-<li><b>CMERI</b><div><h3>CSIR-Central Mechanical Engineering Research Institute, Durgapur (AcSIR)</h3><p class="meta">M.Tech. in Mechatronics. June 2024. CGPA 8.9/10</p><p>Courses included robotics, advanced materials, embedded systems, machine learning, mechatronics and control systems.</p></div></li>
-<li><b>ANDUAT</b><div><h3>Acharya Narendra Deva University of Agriculture and Technology, Ayodhya</h3><p class="meta">B.Tech. in Mechanical Engineering. June 2019. CGPA 8.13/10</p><p>University Gold Medal. Thesis: a model firefighting humanoid robot, with its electronics built from scratch.</p></div></li>
-</ol></div></section>
-
-<style>
-.tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+#sensor{background:#0e4a4f;color:#fff}
+#sensor h2{border:0;padding:0;margin-bottom:12px}
+#skin{display:block;width:100%;height:clamp(300px,42vw,500px);touch-action:pan-y;cursor:grab}
+#skin:active{cursor:grabbing}
+#sensor label{display:flex;align-items:center;gap:16px;font-weight:600;max-width:640px;margin:6px auto 0}
+#sensor input{flex:1;height:44px;margin:0;accent-color:#f3a192}
+#sensor .n{text-align:center;margin:8px 0 0;color:#cfe3e1;font-size:16px}
+.tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .tech h3{margin-bottom:6px}.tech p{margin:0;color:var(--soft)}
 @media(max-width:760px){.tech{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="experience"><div class="w"><h2>Research experience</h2><ol class="tl">
-<li><b>IDEA</b><div><h3>PhD researcher, IDEA Lab, IIT Kanpur</h3><p class="meta">July 2024 to present</p><p>Medical devices, medical product design and medical robotics, including soft robots for human-robot interaction, medical imaging and robotic interventions.</p></div></li>
-<li><b>CMERI</b><div><h3>M.Tech. researcher, CSIR-CMERI, Durgapur</h3><p class="meta">September 2022 to June 2024</p><p>Developed and characterised a highly stretchable soft strain sensor (HS<sup>4</sup>) for wearable devices such as soft prosthetic hands and next-generation robots.</p></div></li>
-<li><b>SERB</b><div><h3>Winter research intern, CSIR-CMERI, Durgapur</h3><p class="meta">One month, Accelerate Vigyan Vritika programme</p><p>Internet of Things, Arduino, sensors, data acquisition and artificial intelligence.</p></div></li>
-</ol>
-<div class="tech"><div><h3>Making</h3><p>Stretchable sensor and electronic skin fabrication, soft actuators, 3D printing of flexible materials, lathe and drill press</p></div><div><h3>Testing</h3><p>Data acquisition, tensile testing, FE-SEM, XRD, optical microscopy, sample preparation</p></div><div><h3>Computing</h3><p>Python, machine learning, Arduino, SolidWorks, G-code, Origin, ImageJ, LaTeX. Learning LabVIEW, ROS and C/C++</p></div></div>
-</div></section>
+<section id="sensor"><div class="w"><h2>Pull the sensor</h2><p>Electronic skin turns movement into an electrical signal. Grab it anywhere and pull, or use the slider.</p>
+<canvas id="skin" role="img" aria-label="A stretchable sensor patch above its signal line. Both respond when it is pulled"></canvas>
+<label>Stretch <input id="stretch" type="range" min="0" max="100" value="20"></label><p class="n">An illustration, not measured data.</p></div></section>
+<section id="skills"><div class="w"><h2>What I work with</h2><div class="tech"><div><h3>Making</h3><p>Stretchable sensor and electronic skin fabrication, soft actuators, 3D printing of flexible materials, lathe and drill press</p></div><div><h3>Testing</h3><p>Data acquisition, tensile testing, FE-SEM, XRD, optical microscopy, sample preparation</p></div><div><h3>Computing</h3><p>Python, machine learning, Arduino, SolidWorks, G-code, Origin, ImageJ, LaTeX. Learning LabVIEW, ROS and C/C++</p></div></div></div></section>
 
 <style>
 .fil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .fil button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 16px "Anek Latin",sans-serif;cursor:pointer}
 .fil button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--bg)}
-#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-#cards article{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#cards{perspective:1400px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#cards article{position:relative;transform:rotateX(var(--x,0deg)) rotateY(var(--y,0deg));transition:transform .15s;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 #cards canvas{display:block;width:100%;aspect-ratio:320/176;background:var(--tint);color:var(--teal);outline:0 solid var(--rose);touch-action:pan-y}
 #cards div{padding:20px 22px 22px}
 #cards h3{margin-bottom:8px}
 #cards p{margin:0 0 10px}
 #cards .by{color:var(--soft);font-size:16px}
 #cards .no{margin:0;font-size:16px;font-weight:550;color:var(--teal)}
-@media(max-width:680px){#cards{grid-template-columns:minmax(0,1fr)}}
+#cards h3 button{all:unset;cursor:pointer}#cards h3 button::after{content:"";position:absolute;inset:0}
+#cards h3 button:focus-visible::after{outline:3px solid var(--teal);outline-offset:-3px;border-radius:14px}
+#cards article:hover{border-color:var(--teal)}
+#cards canvas{position:relative}
+@media(max-width:1000px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#cards{grid-template-columns:minmax(0,1fr)}}
+#pj{width:min(880px,94vw);border-radius:16px;background:var(--card);color:var(--ink);overflow:auto}
+#pj canvas{display:block;width:100%;aspect-ratio:320/176;background:var(--tint);color:var(--teal);outline:0 solid var(--rose);touch-action:pan-y}
+#pj .b{padding:26px clamp(20px,4vw,36px) 28px}
+#pj h3{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
+#pj .no{font-weight:550;color:var(--teal)}
+#pj .c{display:flex;flex-wrap:wrap;gap:8px}
+#pj .c button,.cp{min-height:44px;padding:0 18px;margin:0;border:1px solid var(--line);border-radius:22px;background:none;color:var(--ink);font:500 16px "Anek Latin",sans-serif;cursor:pointer}
+#pj .c button:hover,.cp:hover{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+#pj .c button:last-child{margin-left:auto}
 </style>
 <section id="projects"><div class="w"><h2>Projects and patents</h2>
 <div class="fil" id="fil" role="group" aria-label="Filter projects"></div><div id="cards"></div>
-<p class="meta" style="margin-top:18px">The drawings show the idea of each project, not the filed designs. All filings are in India.</p></div></section>
+<dialog id="pj" aria-label="Project details"></dialog>
+<p class="meta" style="margin-top:18px">Select a project to open it. The drawings show the idea of each project, not the filed designs. All filings are in India.</p></div></section>
 
 <style>
 .pp{list-style:none;margin:0;padding:0}
 .pp li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 24px;padding-block:20px;border-bottom:1px solid var(--line)}
 .pp li:first-child{padding-top:0}
 .pp time{font:500 22px/1.3 Literata,Georgia,serif;color:var(--rose)}
-.pp p{margin:6px 0 0}
+.pp p{margin:6px 0 0}.pp .meta{margin-bottom:12px}
 @media(max-width:520px){.pp li{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="papers"><div class="w"><h2>Publications</h2><ol class="pp">
-<li><time>2025</time><div><h3><a href="https://doi.org/10.1016/j.sna.2025.117006">Engineering self-assembled bilayer hyper-elastic electronic skin with a disrupted toughness-hysteresis trade-off: fabrication, characterization, and applications</a></h3><p>Sagnik Choudhury, <strong>Deepak Pandey</strong>, Rajan Singh, Sougata Karmakar, Aman Arora, Soumen Sen, Nripen Chanda, Soumen Mandal</p><p class="meta">Sensors and Actuators A: Physical 395, 117006</p></div></li>
-<li><time>2024</time><div><h3><a href="https://doi.org/10.1016/j.sna.2024.115341">Monolithic MWCNT-hyperelastic elastomer based electronic skin with ultra-high stretchability for human health monitoring</a></h3><p><strong>Deepak Pandey</strong>, Rajan Singh, Pratap Karmakar, Suranjan Das, Himadri Roy, Soumen Sen, Soumen Mandal, Nripen Chanda</p><p class="meta">Sensors and Actuators A: Physical 372, 115341</p></div></li>
-<li><time>2019</time><div><h3><a href="https://doi.org/10.30799/jnst.266.19050418">Review on biogenic synthesis of nanoparticles and their therapeutic applications: list of novel eco-friendly approaches</a></h3><p>Harbans Kaur Kehri, Ifra Zoomi, Uma Singh, <strong>Deepak Pandey</strong>, Dheeraj Pandey</p><p class="meta">Journal of Nanoscience and Technology, 810–816</p></div></li>
+<li><time>2025</time><div><h3><a href="https://doi.org/10.1016/j.sna.2025.117006">Engineering self-assembled bilayer hyper-elastic electronic skin with a disrupted toughness-hysteresis trade-off: fabrication, characterization, and applications</a></h3><p>Sagnik Choudhury, <strong>Deepak Pandey</strong>, Rajan Singh, Sougata Karmakar, Aman Arora, Soumen Sen, Nripen Chanda, Soumen Mandal</p><p class="meta">Sensors and Actuators A: Physical 395, 117006</p><button class="cp" type="button" data-c="Choudhury, S., Pandey, D., Singh, R., Karmakar, S., Arora, A., Sen, S., Chanda, N., &amp; Mandal, S. (2025). Engineering self-assembled bilayer hyper-elastic electronic skin with a disrupted toughness-hysteresis trade-off: Fabrication, characterization, and applications. Sensors and Actuators A: Physical, 395, 117006. https://doi.org/10.1016/j.sna.2025.117006">Copy citation</button></div></li>
+<li><time>2024</time><div><h3><a href="https://doi.org/10.1016/j.sna.2024.115341">Monolithic MWCNT-hyperelastic elastomer based electronic skin with ultra-high stretchability for human health monitoring</a></h3><p><strong>Deepak Pandey</strong>, Rajan Singh, Pratap Karmakar, Suranjan Das, Himadri Roy, Soumen Sen, Soumen Mandal, Nripen Chanda</p><p class="meta">Sensors and Actuators A: Physical 372, 115341</p><button class="cp" type="button" data-c="Pandey, D., Singh, R., Karmakar, P., Das, S., Roy, H., Sen, S., Mandal, S., &amp; Chanda, N. (2024). Monolithic MWCNT-hyperelastic elastomer based electronic skin with ultra-high stretchability for human health monitoring. Sensors and Actuators A: Physical, 372, 115341. https://doi.org/10.1016/j.sna.2024.115341">Copy citation</button></div></li>
+<li><time>2019</time><div><h3><a href="https://doi.org/10.30799/jnst.266.19050418">Review on biogenic synthesis of nanoparticles and their therapeutic applications: list of novel eco-friendly approaches</a></h3><p>Harbans Kaur Kehri, Ifra Zoomi, Uma Singh, <strong>Deepak Pandey</strong>, Dheeraj Pandey</p><p class="meta">Journal of Nanoscience and Technology, 810–816</p><button class="cp" type="button" data-c="Kehri, H. K., Zoomi, I., Singh, U., Pandey, D., &amp; Pandey, D. (2019). Review on biogenic synthesis of nanoparticles and their therapeutic applications: List of novel eco-friendly approaches. Journal of Nanoscience and Technology, 810–816. https://doi.org/10.30799/jnst.266.19050418">Copy citation</button></div></li>
 </ol></div></section>
 
 <style>
@@ -165,7 +172,7 @@ h1{font-size:clamp(42px,5.6vw,66px);line-height:1.05;font-weight:500;margin:0 0 
 dialog{border:0;padding:0;background:none;max-width:94vw;max-height:94vh}
 dialog::backdrop{background:#0b1514e6}
 dialog img{display:block;max-width:94vw;max-height:82vh;border-radius:10px}
-dialog button{display:block;margin:12px auto 0;min-height:44px;padding:0 24px;border:0;border-radius:22px;background:#fff;color:#1d2524;font:550 16px "Anek Latin",sans-serif;cursor:pointer}
+#dlg button{display:block;margin:12px auto 0;min-height:44px;padding:0 24px;border:0;border-radius:22px;background:#fff;color:#1d2524;font:550 16px "Anek Latin",sans-serif;cursor:pointer}
 @media(max-width:680px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal button{height:210px}}
 </style>
 <section id="gallery"><div class="w"><h2>Gallery</h2><div class="gal">
@@ -178,7 +185,7 @@ dialog button{display:block;margin:12px auto 0;min-height:44px;padding:0 24px;bo
 
 <style>
 footer{background:#0e4a4f;color:#fff;padding-block:clamp(44px,6vw,72px) 28px;margin-top:24px}
-footer a{color:#fff}
+footer a{color:#fff}footer .cp{color:#fff;border-color:#ffffff80;vertical-align:middle;margin:4px 0 4px 8px}footer .cp:hover{background:#fff;color:#0e4a4f}
 footer h2{border:0;padding:0;margin-bottom:12px}
 footer .g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 48px}
 footer .m{font:500 clamp(18px,2.6vw,25px)/1.7 Literata,Georgia,serif;overflow-wrap:anywhere;margin:0}
@@ -188,12 +195,13 @@ footer .e{margin:40px 0 0;padding-top:16px;border-top:1px solid #ffffff50}
 </style>
 <footer id="contact"><div class="w"><div class="g"><div><h2>Contact</h2>
 <p>Write to me about research collaboration, a clinical problem that needs a better tool, or a speaking invitation.</p>
-<p class="m"><a href="mailto:deepaka24@iitk.ac.in">deepaka24@iitk.ac.in</a><br><a href="mailto:deepakpandey8785@gmail.com">deepakpandey8785@gmail.com</a></p></div>
+<p class="m"><a href="mailto:deepaka24@iitk.ac.in">deepaka24@iitk.ac.in</a> <button class="cp" type="button" data-c="deepaka24@iitk.ac.in" aria-label="Copy IIT Kanpur email">Copy</button><br><a href="mailto:deepakpandey8785@gmail.com">deepakpandey8785@gmail.com</a> <button class="cp" type="button" data-c="deepakpandey8785@gmail.com" aria-label="Copy Gmail address">Copy</button></p></div>
 <address>IDEA Lab, Department of Design<br>Indian Institute of Technology Kanpur<br>Kanpur 208016, Uttar Pradesh, India<br><a href="https://www.google.com/maps?q=26.516355,80.231699">Open in Google Maps</a></address></div>
 <p class="e"><a href="#top">Back to top</a></p></div></footer>
 
 <script>
 {
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const hat='<path class="f" d="M95 118a65 58 0 0 1 130 0z"/><path d="M78 118h164M146 62q14-8 28 0v34h-28z"/>';
 // Projects: add one by copying a block. k = category, t = title, d = description, by = inventors, no = number and date, a = drawing
@@ -215,7 +223,6 @@ a:hat+'<circle class="q" cx="160" cy="44" r="9"/><path class="r" d="M160 24v-8M1
 {k:'Manufacturing',t:'Precision arc-less induction welding',d:'A system and method for joining metal precisely by induction heating, without an electric arc.',by:'Divakar Tiwari, Rohit Kumar, J. Ramkumar, Deepak Pandey, Abhinav Sharma, R. VarunKrishana',no:'Application 202511134292, filed 31 December 2025',
 a:'<path class="f" d="M44 74h114v40H44zM162 74h114v40H162z"/><path class="r" d="M160 70v48"/><path d="M126 62q-10 32 0 64M140 62q-10 32 0 64M182 62q-10 32 0 64M196 62q-10 32 0 64M126 126v30M196 126v30"/>'}];
 // ---------- Dot graphics ----------
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const tones=cv=>{const g=getComputedStyle(cv);return[g.color,g.outlineColor]};
 const fit=cv=>{const d=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight,c=cv.getContext('2d');cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);return[c,W,H]};
 
@@ -246,15 +253,25 @@ const dotCard=cv=>{
   cv.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top;go()});
   for(const n of['pointerleave','pointercancel'])cv.addEventListener(n,()=>{mx=my=-999;go()});
   const ro=new ResizeObserver(()=>{if(cv.clientWidth){[c,W,H]=fit(cv);go()}});ro.observe(cv);
-  matchMedia('(prefers-color-scheme:dark)').addEventListener('change',go)};
+  matchMedia('(prefers-color-scheme:dark)').addEventListener('change',go);addEventListener('theme',go)};
 
 const cats=['All',...new Set(projects.map(p=>p.k))];
 const show=k=>{
   $('#fil').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===k}">${c} ${c==='All'?projects.length:projects.filter(p=>p.k===c).length}</button>`).join('');
-  $('#cards').innerHTML=projects.filter(p=>k==='All'||p.k===k).map(p=>`<article><canvas data-i="${projects.indexOf(p)}" aria-hidden="true"></canvas><div><h3>${p.t}</h3><p>${p.d}</p><p class="by">${p.by.replace('Deepak Pandey','<strong>Deepak Pandey</strong>')}</p><p class="no">${p.no}</p></div></article>`).join('');
+  $('#cards').innerHTML=projects.filter(p=>k==='All'||p.k===k).map(p=>`<article><canvas data-i="${projects.indexOf(p)}" aria-hidden="true"></canvas><div><h3><button type="button" data-p="${projects.indexOf(p)}">${p.t}</button></h3><p>${p.d}</p><p class="by">${p.by.replace('Deepak Pandey','<strong>Deepak Pandey</strong>')}</p><p class="no">${p.no}</p></div></article>`).join('');
   $$('#cards canvas').forEach(dotCard)};
 $('#fil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=$$('#fil button').indexOf(b);show(cats[i]);$$('#fil button')[i].focus()});
 show('All');
+// Open a project, step through the list
+const pj=$('#pj');
+const open=i=>{const p=projects[i=(i+projects.length)%projects.length];
+  pj.innerHTML=`<canvas data-i="${i}" aria-hidden="true"></canvas><div class="b"><h3>${p.t}</h3><p>${p.d}</p><p>${p.by.replace('Deepak Pandey','<strong>Deepak Pandey</strong>')}</p><p class="no">${p.no}</p><div class="c"><button type="button" data-g="${i-1}">Previous</button><button type="button" data-g="${i+1}">Next</button><button type="button" data-g="x">Close</button></div></div>`;
+  if(!pj.open)pj.showModal();dotCard(pj.querySelector('canvas'))};
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('[data-p]')||e.target.closest('article')?.querySelector('[data-p]');if(b)open(+b.dataset.p)});
+pj.addEventListener('click',e=>{const g=e.target.dataset.g;if(e.target===pj||g==='x')pj.close();else if(g!==undefined){const n=e.target.textContent;open(+g);[...pj.querySelectorAll('button')].find(b=>b.textContent===n).focus()}});
+pj.addEventListener('keydown',e=>{const c=+pj.querySelector('canvas').dataset.i;if(e.key==='ArrowRight')open(c+1);if(e.key==='ArrowLeft')open(c-1)});
+if(!still)$('#cards').addEventListener('pointermove',e=>{const a=e.target.closest('article');$$('#cards article').forEach(o=>o!==a&&o.removeAttribute('style'));if(!a||e.pointerType!=='mouse')return;const b=a.getBoundingClientRect();a.style.setProperty('--y',((e.clientX-b.left)/b.width-.5)*9+'deg');a.style.setProperty('--x',(.5-(e.clientY-b.top)/b.height)*7+'deg')});
+$('#cards').addEventListener('pointerleave',()=>$$('#cards article').forEach(o=>o.removeAttribute('style')));
 
 // Gallery
 const dlg=$('#dlg');
@@ -266,7 +283,30 @@ const links=$$('nav a'),secs=links.map(a=>$(a.getAttribute('href')));
 const mark=()=>{let n=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)n=i});
   if(innerHeight+scrollY>document.documentElement.scrollHeight-4)n=secs.length-1;
   links.forEach((a,i)=>{const on=i===n;if(on&&!a.classList.contains('on')){const v=a.parentNode;v.scrollTo({left:a.offsetLeft-v.offsetLeft-60})}a.classList.toggle('on',on)})};
-addEventListener('scroll',mark,{passive:true});mark();
+const bar=$('#bar'),prog=()=>bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
+addEventListener('scroll',()=>{mark();prog()},{passive:true});mark();prog();
+const root=document.documentElement;try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch{}
+$('#theme').addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch{}dispatchEvent(new Event('theme'))});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-c]');if(!b)return;const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch{b.textContent='Copy failed'}setTimeout(()=>b.textContent=b.dataset.c.includes('(')?'Copy citation':'Copy',1600)});
+// Stretchable sensor
+{const cv=$('#skin'),sl=$('#stretch'),NX=26,NY=11;let c,W=0,H=0,s=.2,vs=0,dx=0,dy=0,vx=0,vy=0,gx=.5,gy=.5,drag=null,seen=false,raf=0,tr=Array(220).fill(.15);
+const pt=(u,v)=>{const pw=W*(.5+.38*s),ph=H*.6*(1-.36*s*Math.sin(Math.PI*u)),f=Math.exp(-((u-gx)**2/.07+(v-gy)**2/.16))*Math.min(1,Math.sin(Math.PI*u)*2.2);return[W/2+(u-.5)*pw+dx*f,H*.36+(v-.5)*ph+dy*f]};
+const step=()=>{raf=0;const goal=sl.value/100;
+  if(still){s=goal;if(!drag)dx=dy=0}else{vs=(vs+(goal-s)*.09)*.8;s+=vs;if(!drag){vx=(vx-dx*.16)*.86;vy=(vy-dy*.16)*.86;dx+=vx;dy+=vy}}
+  tr.push(Math.min(1,s*.75+Math.hypot(dx,dy)/W*1.5));tr.shift();c.clearRect(0,0,W,H);
+  const P=[];for(let j=0;j<=NY;j++){P.push([]);for(let i=0;i<=NX;i++)P[j].push(pt(i/NX,j/NY))}
+  for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const q=[P[j][i],P[j][i+1],P[j+1][i+1],P[j+1][i]],[a,b,d,e]=q,t=Math.max(0,Math.min(1,(Math.max(Math.hypot(b[0]-a[0],b[1]-a[1])/(W*.5/NX),Math.hypot(e[0]-a[0],e[1]-a[1])/(H*.6/NY))-1)/1.1)),m=(p,q)=>p+(q-p)*t|0;
+    c.fillStyle=`rgb(${m(92,255)},${m(164,178)},${m(163,160)})`;const X=(a[0]+b[0]+d[0]+e[0])/4,Y=(a[1]+b[1]+d[1]+e[1])/4;c.beginPath();q.forEach((p,n)=>c[n?'lineTo':'moveTo'](p[0]+(X-p[0])*.2,p[1]+(Y-p[1])*.2));c.fill()}
+  const L=pt(0,.5)[0],R=pt(1,.5)[0],top=H*.03,ch=H*.66,y=i=>H*.97-tr[i]*H*.2;c.fillStyle='#fff';c.fillRect(L-14,top,12,ch);c.fillRect(R+2,top,12,ch);
+  c.strokeStyle='#f3a192';c.lineWidth=3;c.lineJoin='round';c.beginPath();tr.forEach((_,i)=>c.lineTo(8+(W-22)*i/219,y(i)));c.stroke();c.fillStyle='#fff';c.beginPath();c.arc(W-14,y(219),6,0,7);c.fill();
+  if(seen&&(drag||Math.max(...tr)-Math.min(...tr)>.004||Math.abs(goal-s)>.002))go()};
+const go=()=>{if(!raf&&W)raf=requestAnimationFrame(step)},at=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+cv.addEventListener('pointerdown',e=>{const[x,y]=at(e);drag=[x,y];gx=Math.max(.12,Math.min(.88,(x-W/2)/(W*(.5+.38*s))+.5));gy=Math.max(0,Math.min(1,(y-H*.36)/(H*.6)+.5));dx=dy=vx=vy=0;cv.setPointerCapture(e.pointerId);go()});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=at(e),m=W*.15;dx=Math.max(-m,Math.min(m,x-drag[0]));dy=Math.max(-m*.6,Math.min(m*.6,y-drag[1]));go()});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{drag=null;go()});
+sl.addEventListener('input',go);
+const ro=new ResizeObserver(()=>{[c,W,H]=fit(cv);go()});ro.observe(cv);
+let first=!still;const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(!seen)return;go();if(first){first=false;setTimeout(()=>{sl.value=85;go();setTimeout(()=>{sl.value=45;go()},1100)},500)}},{threshold:.5});io.observe(cv)}
 
 
 // Medical devices in 3D dots. Each part is [area, (u,v)=>[point,normal], tone]
@@ -285,6 +325,8 @@ const shell=(P,t=0)=>P.slice(1).map((b,i)=>{const a=P[i];return[TAU*(a[1]+a[2]+b
 const finger=(a,b,c,d,r)=>[...limb(a,b,r,r*.95),...limb(b,c,r*.92,r*.86),...limb(c,d,r*.84,r*.7),ball(b,r*1.18,1,1.4),ball(c,r*1.1,1,1.4)];
 const move=(P,d)=>P.map(([a,f,t])=>[a,(u,v)=>{const[p,n]=f(u,v);return[p.map((c,i)=>c+d[i]),n]},t]);
 const loop=(c,x,y)=>[...Array(13)].map((_,i)=>[c[0]+x*Math.sin(i/12*TAU),c[1]+y*Math.cos(i/12*TAU),c[2]]);
+const quad=(a,b,c,t=0)=>{const n=nor(cross(b,c));return[len(cross(b,c)),(u,v)=>[a.map((k,i)=>k+b[i]*u+c[i]*v),n[2]<0?n.map(k=>-k):n],t]};
+const sheet=(h,t,z,w=1)=>[w*2.1*2*z,(u,v)=>{const x=(u-.5)*2,s=.3*Math.cos(x*2.4)*2.4;return[[x,.3*Math.sin(x*2.4)+h,(v-.5)*2*z],nor([-s,1,.35])]},t];
 const devices=[
 ['Endoscope',.3,.06,()=>[...move(shell([[-.02,.07,.07],[.06,.1,.1],[.2,.12,.12],[.42,.15,.14],[.68,.16,.15],[.78,.11,.11]]),[-.42,.1,0]),ball([-.42,.88,0],[.11,.04,.11],0,1.3),...drum([-.42,.66,.13],[-.42,.66,.21],.17,1),...drum([-.42,.66,.21],[-.42,.66,.29],.12,1),...drum([-.3,.44,.05],[-.2,.46,.05],.045,1),...limb([-.31,.24,0],[-.17,.34,.04],.05,.045),
   hose([[-.55,.52,0],[-.78,.52,-.05],[-.98,.2,-.1],[-.96,-.35,-.1],[-.82,-.85,-.05]],.05,0,1.2),...drum([-.835,-.8,-.05],[-.79,-.98,-.05],.085,1),
@@ -298,20 +340,22 @@ const devices=[
 ['Otoscope',.5,.08,()=>[...move(shell([[-1,.13,.13],[-.9,.15,.15],[-.5,.145,.145],[-.1,.12,.12],[.08,.09,.09],[.2,.1,.1]]),[-.2,0,0]),disc([-.2,-1,0],[0,-1,0],0,.13),cone([-.2,-.16,0],[-.2,-.1,0],.135,.135,1,4),...drum([-.2,-.28,.13],[-.2,-.28,.17],.05,1),
   ...drum([-.42,.46,0],[.02,.46,0],.27),cone([-.5,.46,0],[-.42,.46,0],.3,.3,1,1.6),disc([-.5,.46,0],[-1,0,0],.2,.3,1,1.6),cone([.02,.46,0],[.2,.46,0],.24,.17),cone([.2,.46,0],[.74,.4,0],.17,.05,1,2),disc([.74,.4,0],[1,-.1,0],.03,.05,1,8)]],
 ['Stethoscope',.3,.05,()=>[...drum([.42,-.72,-.03],[.42,-.72,.09],.27),cone([.42,-.72,.06],[.42,-.72,.1],.285,.285,1,3),disc([.42,-.72,.1],[0,0,1],.15,.17,1,5),...drum([.42,-.72,-.13],[.42,-.72,-.03],.1),hose([[.42,-.5,-.02],[.4,-.2,-.05],[.1,-.12,-.08],[-.25,-.42,-.06],[-.55,-.78,0],[-.72,-.45,.02],[-.5,-.02,0],[-.22,.12,0]],.05,0,1.5),ball([-.22,.13,0],.075,1,2),hose([[-.22,.13,0],[-.45,.34,.02],[-.55,.66,.03],[-.36,.98,.04]],.03,0,2.6),hose([[-.22,.13,0],[.04,.34,-.02],[.12,.66,-.03],[-.06,.98,-.04]],.03,0,2.6),ball([-.33,1.01,.04],[.065,.05,.05],1,4),ball([-.09,1.01,-.04],[.065,.05,.05],1,4)]],
-['Prosthetic hand',.35,.06,()=>[...drum([0,-1.05,0],[0,-.68,0],.2),cone([0,-.74,0],[0,-.66,0],.225,.225,1,2),...shell([[-.68,.17,.13],[-.5,.27,.15],[-.2,.34,.15],[.02,.35,.13],[.1,.3,.09]]),...finger([-.27,.08,0],[-.33,.36,.02],[-.35,.56,.06],[-.35,.72,.12],.07),...finger([-.09,.12,0],[-.11,.46,.02],[-.11,.7,.06],[-.1,.89,.12],.075),...finger([.09,.12,0],[.12,.44,.02],[.14,.66,.06],[.15,.84,.12],.073),...finger([.26,.06,0],[.33,.3,.02],[.37,.46,.06],[.39,.6,.12],.062),...finger([.27,-.4,.04],[.47,-.2,.12],[.57,-.02,.18],[.6,.13,.24],.08)]]];
+['Prosthetic hand',.35,.06,()=>[...drum([0,-1.05,0],[0,-.68,0],.2),cone([0,-.74,0],[0,-.66,0],.225,.225,1,2),...shell([[-.68,.17,.13],[-.5,.27,.15],[-.2,.34,.15],[.02,.35,.13],[.1,.3,.09]]),...finger([-.27,.08,0],[-.33,.36,.02],[-.35,.56,.06],[-.35,.72,.12],.07),...finger([-.09,.12,0],[-.11,.46,.02],[-.11,.7,.06],[-.1,.89,.12],.075),...finger([.09,.12,0],[.12,.44,.02],[.14,.66,.06],[.15,.84,.12],.073),...finger([.26,.06,0],[.33,.3,.02],[.37,.46,.06],[.39,.6,.12],.062),...finger([.27,-.4,.04],[.47,-.2,.12],[.57,-.02,.18],[.6,.13,.24],.08)]],
+['Medal',.25,.03,()=>[...drum([0,-.4,-.05],[0,-.4,.05],.56,1),cone([0,-.4,.05],[0,-.4,.09],.56,.5,1,2),disc([0,-.4,.055],[0,0,1],.36,.39,0,5),...[0,1,2,3,4].flatMap(k=>{const p=(a,q)=>[Math.sin(a)*q,-.4+Math.cos(a)*q,.07],a=k*TAU/5;return[hose([p(a,.29),p(a+TAU/10,.12)],.014,0,5),hose([p(a+TAU/10,.12),p(a+TAU/5,.29)],.014,0,5)]}),hose(loop([0,.2,0],.09,.09),.022,1,3),quad([-.08,.24,.01],[.17,0,0],[-.42,.78,0]),quad([-.09,.24,-.02],[.17,0,0],[.42,.78,0])]],
+['Sensor',.55,.42,()=>[sheet(0,0,.46),sheet(.075,1,.46,.8),...[-1,1].flatMap(k=>slab([k*1.0,.3*Math.sin(k*2.4)+.03,0],[.05,.09,.5])),hose([[-1.02,-.24,.3],[-1.1,-.5,.35],[-.7,-.78,.4],[-.3,-.7,.4]],.025,1,2),hose([[1.02,.2,.3],[1.12,-.2,.35],[.7,-.72,.4],[.2,-.7,.4]],.025,1,2),...slab([-.05,-.7,.4],[.25,.09,.14])]]];
 {const cv=$('#dots'),N=innerWidth<800?7000:12000,box=$('#dev');
 const cloud=k=>{const P=devices[k][3](),S=P.reduce((a,p)=>a+p[0],0),o=new Float32Array(N*7);let sum=0,i=0;
   for(const p of P){sum+=p[0];const end=Math.round(sum/S*N);for(;i<end;i++){const[q,n]=p[1](Math.random(),Math.random());o.set([...q,...n,p[2]],i*7)}}
   // shuffle so that the change from one device to the next looks like a cloud
   for(let a=N-1;a>0;a--){const b=Math.random()*(a+1)|0;for(let z=0;z<7;z++){const t=o[a*7+z];o[a*7+z]=o[b*7+z];o[b*7+z]=t}}return o};
 const cache=[],get=k=>cache[k]||(cache[k]=cloud(k));
-let spin=0,last=0,size=1,cur=0,from=get(0),to=from,m=1,auto=!still,t0=performance.now(),mx=-999,my=-999,c,W,H,raf=0,seen=true,yaw=devices[0][1],tilt=devices[0][2];
+const shown=7;let scene=null,turn=0,vt=0,grab=null,moved=0,spin=0,last=0,size=1,cur=0,from=get(0),to=from,m=1,auto=!still,t0=performance.now(),mx=-999,my=-999,c,W,H,raf=0,seen=true,yaw=devices[0][1],tilt=devices[0][2];
 const fade=new Float32Array(N),ang=new Float32Array(N).map(()=>Math.random()*TAU),far=new Float32Array(N).map(()=>.3+Math.random());
 const menu=()=>{box.hidden=still;box.setAttribute('aria-label',auto?'Pause the animation':'Play the animation');box.innerHTML=`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${auto?'M3 2h4v12H3zM9 2h4v12H9z':'M4 2l10 6-10 6z'}"/></svg>`};
 const pick=k=>{from=get(cur);cur=k;to=get(k);m=still?1:0;t0=performance.now();menu();go()};
-const frame=now=>{raf=0;if(auto)spin+=Math.min(50,now-last);last=now;const T=tones(cv),d=devices[cur],K=Math.min(W*.4,H*.42)*size,R=Math.min(W,H)*.23;
+const frame=now=>{raf=0;if(auto)spin+=Math.min(50,now-last);last=now;if(grab===null){turn+=vt;vt*=.94;if(Math.abs(vt)<.002)turn*=.985}const T=tones(cv),d=devices[cur],K=Math.min(W*.4,H*.42)*size,R=Math.min(W,H)*.23;
   if(m<1)m=Math.min(1,m+.018);const e=m*m*(3-2*m);yaw+=(d[1]-yaw)*.05;tilt+=(d[2]-tilt)*.05;size+=((d[0]==='CT scanner'?.74:1)-size)*.05;if(still){yaw=d[1];tilt=d[2]}
-  const Y=yaw+Math.sin(spin/2600)*.42,cy=Math.cos(Y),sy=Math.sin(Y),ct=Math.cos(tilt),st=Math.sin(tilt),B=[[],[],[],[],[],[],[],[]];
+  const Y=yaw+turn+Math.sin(spin/2600)*.42,cy=Math.cos(Y),sy=Math.sin(Y),ct=Math.cos(tilt),st=Math.sin(tilt),B=[[],[],[],[],[],[],[],[]];
   for(let i=0;i<N;i++){const a=i*7,g=n=>from[a+n]+(to[a+n]-from[a+n])*e,burst=Math.sin(Math.PI*e)*.22;
     const x=g(0)+Math.cos(ang[i])*burst*far[i],y=g(1)+Math.sin(ang[i])*burst*far[i],z=g(2),nx=to[a+3],ny=to[a+4],nz=to[a+5];
     const X=x*cy+z*sy,Z=z*cy-x*sy,V=y*ct-Z*st,D=Z*ct+y*st,q=3.6/(3.6-D);
@@ -324,15 +368,22 @@ const frame=now=>{raf=0;if(auto)spin+=Math.min(50,now-last);last=now;const T=ton
     B[(to[a+6]?4:0)+Math.min(3,ink*4|0)].push(u,v,q)}
   c.clearRect(0,0,W,H);const z=Math.max(1.25,K/150);
   B.forEach((b,k)=>{c.fillStyle=T[k>3?1:0];c.globalAlpha=[.2,.45,.72,1][k%4];c.beginPath();for(let i=0;i<b.length;i+=3){const w=z*b[i+2]*(k%4>1?1.15:.95);c.rect(b[i],b[i+1],w,w)}c.fill()});c.globalAlpha=1;
-  if(auto&&mx<-900&&now-t0>7000)pick((cur+1)%devices.length);
-  if(seen&&!still&&(auto||m<1||mx>-900||fade.some(f=>f>.01)))go()};
+  if(auto&&!scene&&grab===null&&mx<-900&&now-t0>7000)pick((cur+1)%shown);
+  if(seen&&!still&&(auto||m<1||mx>-900||Math.abs(turn)>.01||fade.some(f=>f>.01)))go()};
 const go=()=>{if(!raf)raf=requestAnimationFrame(frame)};
 box.addEventListener('click',()=>{auto=!auto;t0=performance.now();menu();go()});
-cv.addEventListener('click',()=>pick((cur+1)%devices.length));
+cv.addEventListener('click',()=>{if(moved<6)pick((cur+1)%shown)});
+cv.addEventListener('pointerdown',e=>{grab=e.clientX;moved=0;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(grab===null)return;const d=e.clientX-grab;grab=e.clientX;moved+=Math.abs(d);turn+=d*.011;vt=d*.011*.6});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{grab=null});
+// each part of the story has its own shape
+const steps=$$('.step');
+const follow=()=>{let a=steps[0];const line=innerHeight*(innerWidth>800?.55:.72);for(const x of steps)if(x.getBoundingClientRect().top<line)a=x;const n=a.dataset.m||null;if(n===scene)return;scene=n;pick(n?devices.findIndex(d=>d[0]===n):0)};
+addEventListener('scroll',follow,{passive:true});addEventListener('theme',()=>go());
 cv.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top;go()});
 for(const n of['pointerleave','pointercancel','pointerup'])cv.addEventListener(n,e=>{if(n==='pointerup'&&e.pointerType==='mouse')return;mx=my=-999;t0=performance.now();go()});
 menu();
-const ro=new ResizeObserver(()=>{[c,W,H]=fit(cv);go()});ro.observe(cv);
+const ro=new ResizeObserver(()=>{[c,W,H]=fit(cv);go()});ro.observe(cv);follow();
 const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)go()});io.observe(cv)}
 }
 </script>
